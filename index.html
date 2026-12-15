@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Francisco Requena · Desarrollador</title>
+  <meta name="description" content="Portafolio de Francisco Requena: proyectos, cursos y certificaciones.">
+  <meta name="theme-color" content="#130A0B">
+  <!-- Seguridad: solo se cargan recursos de este sitio y de los servicios que usa la página -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.credly.com; media-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script>
+    // Evita que se vea la página un instante antes de la pantalla inicial o el menú
+    (function () {
+      var saltar = false;
+      try { saltar = sessionStorage.getItem("saltarInicio") === "si"; } catch (e) {}
+      if (!location.hash && !saltar) document.documentElement.classList.add("arranque");
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,700;1,800;1,900&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Paleta carmesí, oro, hueso y negro */
+      --fondo: #130A0B;
+      --superficie: #1D1012;
+      --superficie-2: #2A1416;
+      --hueso: #EDE3D1;
+      --gris: #A99387;
+      --linea: #3A2326;
+      --carmesi: #B5121B;
+      --carmesi-menu: #8A0D14;
+      --carmesi-osc: #4A080C;
+      --oro: #D6A84E;
+      --negro: #070304;
+
+      --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+      --texto: "Barlow", system-ui, sans-serif;
+      --ancho: 1080px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html.arranque body > header, html.arranque main, html.arranque body > footer { visibility: hidden; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--fondo);
+      color: var(--hueso);
+      font-family: var(--texto);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img, video { max-width: 100%; display: block; }
+    :focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+
+    kbd {
+      font-family: var(--texto);
+      font-size: 0.72em;
+      font-weight: 700;
+      padding: 0.1em 0.45em;
+      border-radius: 3px;
+      border: 1.5px solid currentColor;
+      opacity: 0.85;
+    }
+
+    .contenedor { width: min(var(--ancho), 100% - 2.5rem); margin-inline: auto; }
+
+    /* ---------- Barra superior ---------- */
+    .nav { display: flex; justify-content: space-between; align-items: center; padding-block: 1.5rem; }
+    .nav__marca { font-family: var(--display); font-weight: 800; font-size: 1.2rem; letter-spacing: 0.01em; text-decoration: none; }
+    .nav__acciones { display: flex; align-items: center; gap: 0.75rem; }
+    .idioma {
+      font-family: var(--display); font-style: italic; font-weight: 800; font-size: 1rem;
+      color: var(--hueso); background: none; border: 1.5px solid var(--linea); cursor: pointer;
+      padding: 0.3rem 0.8rem; clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
+    }
+    .idioma:hover { background: var(--oro); border-color: var(--oro); color: var(--negro); }
+    .menu__arriba .idioma { border-color: rgba(237, 227, 209, 0.4); }
+    .intro__idioma { position: absolute; top: 1.5rem; right: clamp(1.25rem, 5vw, 4rem); z-index: 2; }
+    .nav__boton {
+      font-family: var(--display);
+      font-style: italic;
+      font-weight: 800;
+      font-size: 1.2rem;
+      background: var(--carmesi);
+      color: var(--hueso);
+      border: 0;
+      padding: 0.45rem 1.6rem 0.45rem 1.4rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav__boton:hover { background: var(--oro); color: var(--negro); }
+
+    .sonido {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font: inherit; font-size: 0.9rem; font-weight: 700;
+      color: var(--gris); background: none; border: 0; padding: 0.5rem; cursor: pointer;
+    }
+    .sonido:hover { color: var(--hueso); }
+    .sonido svg { width: 1.3rem; height: 1.3rem; }
+    .sonido__x { display: none; }
+    .sonido[aria-pressed="false"] .sonido__ondas { display: none; }
+    .sonido[aria-pressed="false"] .sonido__x { display: inline; }
+    .sonido[aria-pressed="false"] { opacity: 0.7; }
+
+    /* ---------- Portada ---------- */
+    .portada { padding-block: clamp(3rem, 10vw, 7rem) clamp(3rem, 8vw, 5rem); border-bottom: 1px solid var(--linea); }
+    .portada__estado { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; color: var(--gris); margin: 0 0 1.25rem; }
+    .portada__estado::before {
+      content: ""; width: 0.6rem; height: 0.6rem; border-radius: 50%;
+      background: #3FBF7F; box-shadow: 0 0 0 4px rgba(63, 191, 127, 0.18);
+    }
+    .portada__nombre {
+      font-family: var(--display);
+      font-style: italic;
+      font-weight: 900;
+      font-size: clamp(4rem, 15vw, 11rem);
+      line-height: 0.84;
+      letter-spacing: -0.02em;
+      margin: 0;
+      transform: rotate(-4deg);
+      transform-origin: left bottom;
+    }
+    .portada__nombre span { display: block; }
+    .portada__nombre span:nth-child(2) { color: var(--carmesi); margin-left: 0.4em; }
+    .portada--con-foto { display: grid; grid-template-columns: 1fr minmax(220px, 330px); column-gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+    .portada--con-foto > * { grid-column: 1; }
+    .portada--con-foto .portada__fila { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2.25rem; }
+    .portada--con-foto .portada__links { justify-content: flex-start; }
+    .portada--con-foto .portada__nombre { font-size: clamp(3.6rem, 10.5vw, 8.4rem); }
+    .portada__foto { grid-column: 2 !important; grid-row: 1 / span 3; margin: 0; position: relative; transform: rotate(3deg); }
+    .portada__foto::before {
+      content: ""; position: absolute; inset: 0; background: var(--oro);
+      transform: translate(12px, 12px); clip-path: polygon(0 4%, 100% 0, 96% 100%, 3% 96%);
+    }
+    .portada__foto img {
+      position: relative; width: 100%; aspect-ratio: 1; object-fit: cover; display: block;
+      clip-path: polygon(0 4%, 100% 0, 96% 100%, 3% 96%);
+    }
+    .portada__fila { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; margin-top: 3rem; align-items: end; }
+    .portada__bio { font-size: 1.2rem; max-width: 34em; margin: 0; }
+    .portada__bio strong { color: var(--oro); }
+    .portada__links { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: flex-end; }
+
+    .boton {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.65rem 1.2rem;
+      border: 1.5px solid var(--hueso);
+      text-decoration: none; font-weight: 700; font-size: 0.95rem;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .boton:hover { background: var(--hueso); color: var(--negro); }
+    .boton--principal { background: var(--carmesi); border-color: var(--carmesi); }
+    .boton--principal:hover { background: var(--oro); border-color: var(--oro); color: var(--negro); }
+    .boton svg { width: 1.05rem; height: 1.05rem; }
+
+    /* ---------- Secciones ---------- */
+    .seccion { padding-block: clamp(3.5rem, 8vw, 6rem); }
+    .seccion + .seccion { border-top: 1px solid var(--linea); }
+    .seccion__cabecera { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .seccion__titulo {
+      font-family: var(--display); font-style: italic; font-weight: 900;
+      font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1; letter-spacing: -0.01em; margin: 0;
+    }
+    .seccion__nota { color: var(--gris); margin: 0; max-width: 30em; }
+
+    /* ---------- Visor de proyectos ---------- */
+    .visor { display: grid; grid-template-columns: minmax(220px, 0.8fr) 2fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; outline: none; }
+    .visor > * { min-width: 0; }
+    .visor__lista { list-style: none; margin: 0; padding: 1.5rem 0 0; display: flex; flex-direction: column; gap: 0.9rem; }
+    .visor__tab {
+      font: inherit; background: none; border: 0; padding: 0 0 0 0.35em; cursor: pointer; text-align: left;
+      color: var(--hueso); opacity: 0.6;
+      font-family: var(--display); font-style: italic; font-weight: 900;
+      font-size: clamp(1.8rem, 3.4vw, 2.7rem); line-height: 1; letter-spacing: -0.02em; white-space: nowrap;
+      transform: rotate(var(--rot, -6deg)); transform-origin: left center;
+      position: relative; z-index: 1;
+    }
+    .visor__tab .opcion__escala { --zoom: 1.12; }
+    .visor__tab.activa { opacity: 1; z-index: 2; }
+    .visor__tab.activa .opcion__escala { transform: scale(var(--zoom)); }
+    .visor__tab.activa .cursor { visibility: visible; }
+    .visor__tab:focus-visible { outline: none; }
+    .visor__tab:focus-visible .cursor__sombra { background: var(--hueso); }
+    .visor__ayuda { color: var(--gris); font-size: 0.9rem; margin: 2rem 0 0; display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
+
+    .visor__panel { background: var(--superficie); border: 1px solid var(--linea); border-top: 4px solid var(--carmesi); }
+    .visor__media {
+      position: relative; aspect-ratio: 16 / 9; background: var(--carmesi-osc); overflow: hidden;
+      display: grid; place-items: center;
+    }
+    .visor__media img, .visor__media video { width: 100%; height: 100%; object-fit: cover; }
+    .intro {
+      position: fixed; inset: 0; z-index: 80; overflow: hidden;
+      background: radial-gradient(ellipse 70% 60% at 30% 40%, #5E0B10 0%, var(--negro) 75%);
+      display: grid; place-items: center; padding: 1.5rem;
+    }
+    .intro[hidden] { display: none; }
+    .intro__franja { position: absolute; left: -20%; right: -20%; top: 64%; height: 4px; background: var(--oro); transform: rotate(-8deg); opacity: 0.8; }
+    .intro__contenido { position: relative; width: min(100%, 520px); display: grid; gap: 1.25rem; }
+    .intro__dominio { margin: 0; color: var(--gris); font-weight: 700; }
+    .intro__titulo {
+      margin: 0; font-family: var(--display); font-style: italic; font-weight: 900;
+      font-size: clamp(3rem, 10vw, 5.2rem); line-height: 0.9; letter-spacing: -0.02em; transform: rotate(-4deg); transform-origin: left;
+    }
+    .intro__texto { margin: 0; color: var(--hueso); font-size: 1.1rem; max-width: 30em; }
+    .intro__opciones { display: grid; gap: 0.6rem; margin-top: 0.5rem; }
+    .intro__opcion {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 0.7rem 0.6rem 0.7rem 1.1rem; background: var(--superficie); border: 1px solid var(--linea);
+      font-family: var(--display); font-style: italic; font-weight: 800; font-size: 1.45rem;
+    }
+    .intro__opcion:focus-within { border-color: var(--oro); box-shadow: inset 4px 0 0 var(--oro); }
+    .interruptor {
+      display: inline-flex; border: 0; padding: 0; background: none; cursor: pointer;
+      font-family: var(--texto); font-style: normal; font-weight: 700; font-size: 0.9rem;
+    }
+    .interruptor:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+    .interruptor span {
+      padding: 0.35rem 1rem; color: var(--gris); background: var(--fondo);
+      clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%); transition: background 0.15s, color 0.15s;
+    }
+    .interruptor[aria-checked="true"] .interruptor__si,
+    .interruptor[aria-checked="false"] .interruptor__no { background: var(--oro); color: var(--negro); }
+    .intro__entrar {
+      justify-self: start; margin-top: 0.75rem;
+      font-family: var(--display); font-style: italic; font-weight: 900; font-size: 2rem;
+      background: var(--carmesi); color: var(--hueso); border: 0; cursor: pointer;
+      padding: 0.5rem 2.6rem 0.5rem 2.2rem; display: inline-flex; align-items: center; gap: 0.8rem;
+      clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); transition: background 0.15s, color 0.15s;
+    }
+    .intro__entrar kbd { font-size: 0.4em; }
+    .intro__entrar:hover, .intro__entrar:focus-visible { background: var(--oro); color: var(--negro); outline: none; }
+    .intro__ayuda { margin: 0; color: var(--gris); font-size: 0.9rem; }
+    @media (prefers-reduced-motion: no-preference) {
+      .intro.saliendo { animation: intro-salir 0.45s cubic-bezier(.7, 0, .2, 1) forwards; }
+      @keyframes intro-salir { from { clip-path: polygon(-25% 0, 125% 0, 125% 100%, -25% 100%); } to { clip-path: polygon(125% 0, 125% 0, 100% 100%, 100% 100%); } }
+      .intro__contenido > * { animation: entrar 0.45s cubic-bezier(.2, .9, .2, 1) both; }
+      .intro__contenido > :nth-child(2) { animation-delay: 0.06s; }
+      .intro__contenido > :nth-child(3) { animation-delay: 0.12s; }
+      .intro__contenido > :nth-child(4) { animation-delay: 0.18s; }
+      .intro__contenido > :nth-child(5) { animation-delay: 0.24s; }
+    }
+
+    .galeria { position: fixed; inset: 0; z-index: 70; background: rgba(7, 3, 4, 0.97); display: grid; grid-template-rows: auto 1fr; }
+    .galeria[hidden] { display: none; }
+    .galeria__barra { display: flex; align-items: center; gap: 1.25rem; padding: 1rem clamp(1rem, 4vw, 2.5rem); border-bottom: 1px solid var(--linea); }
+    .galeria__titulo { margin: 0; font-family: var(--display); font-style: italic; font-weight: 900; font-size: 1.6rem; }
+    .galeria__contador { margin-right: auto; color: var(--gris); font-variant-numeric: tabular-nums; }
+    .galeria__figura { margin: 0; min-height: 0; display: grid; grid-template-rows: 1fr auto; gap: 0.75rem; padding: 1.25rem clamp(3.5rem, 7vw, 6rem) 1.25rem; }
+    .galeria__figura img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+    .galeria__figura figcaption { text-align: center; color: var(--hueso); font-weight: 700; }
+    .galeria__flecha {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 3rem; height: 4.5rem; font-size: 2.4rem; line-height: 1; cursor: pointer;
+      background: var(--carmesi); color: var(--hueso); border: 0;
+      clip-path: polygon(20% 0, 100% 0, 80% 100%, 0 100%);
+    }
+    .galeria__flecha:hover { background: var(--oro); color: var(--negro); }
+    .galeria__flecha--ant { left: clamp(0.25rem, 1.5vw, 1.25rem); }
+    .galeria__flecha--sig { right: clamp(0.25rem, 1.5vw, 1.25rem); }
+    .visor__inicial { font-family: var(--display); font-style: italic; font-weight: 900; font-size: clamp(6rem, 16vw, 11rem); color: var(--oro); line-height: 1; }
+    .visor__pantalla {
+      position: absolute; right: 0.75rem; bottom: 0.75rem;
+      font: inherit; font-size: 0.85rem; font-weight: 700;
+      background: rgba(7, 3, 4, 0.75); color: var(--hueso); border: 1px solid rgba(237, 227, 209, 0.3);
+      padding: 0.35rem 0.75rem; cursor: pointer; display: inline-flex; gap: 0.5rem; align-items: center;
+    }
+    .visor__pantalla:hover { background: var(--negro); }
+    .visor__info { padding: clamp(1.5rem, 3vw, 2.25rem); display: flex; flex-direction: column; gap: 0.9rem; }
+    .visor__meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin: 0; color: var(--gris); font-size: 0.92rem; }
+    .visor__rol { font-weight: 700; padding: 0.15rem 0.7rem; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+    .visor__rol--autor { background: var(--oro); color: var(--negro); }
+    .visor__rol--colaborador { background: var(--hueso); color: var(--negro); }
+    .visor__contador { margin-left: auto; font-family: var(--display); font-style: italic; font-weight: 800; font-size: 1.1rem; color: var(--hueso); }
+    .visor__titulo { font-family: var(--display); font-style: italic; font-weight: 900; font-size: clamp(2.2rem, 4.5vw, 3.2rem); line-height: 1; margin: 0; }
+    .visor__desc { margin: 0; color: var(--hueso); max-width: 60ch; }
+    .visor__aporte { margin: 0; padding-left: 1rem; border-left: 3px solid var(--oro); color: var(--gris); max-width: 60ch; }
+    .visor__aporte strong { display: block; color: var(--oro); font-size: 0.85rem; letter-spacing: 0.02em; }
+    .proyecto__links { display: flex; flex-wrap: wrap; gap: 1.25rem; padding-top: 0.25rem; }
+    .proyecto__links a { font-weight: 700; color: var(--oro); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .proyecto__links a:hover { color: var(--hueso); }
+    .etiquetas { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+    .etiquetas li { font-size: 0.82rem; padding: 0.15rem 0.6rem; background: var(--superficie-2); border: 1px solid var(--linea); }
+
+    /* ---------- Línea de tiempo ---------- */
+    .filtros { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .filtro {
+      font: inherit; font-size: 0.92rem; padding: 0.4rem 1rem;
+      border: 1.5px solid var(--linea); background: transparent; color: var(--gris); cursor: pointer;
+    }
+    .filtro[aria-pressed="true"] { background: var(--hueso); border-color: var(--hueso); color: var(--negro); }
+    .leyenda { display: flex; gap: 1.5rem; color: var(--gris); font-size: 0.9rem; margin-bottom: 2rem; }
+    .leyenda span { display: inline-flex; align-items: center; gap: 0.5rem; }
+    .linea-tiempo { list-style: none; margin: 0; padding: 0; position: relative; }
+    .linea-tiempo::before { content: ""; position: absolute; left: 7px; top: 0.6rem; bottom: 0.6rem; width: 2px; background: var(--linea); }
+    .anio { font-family: var(--display); font-style: italic; font-weight: 900; font-size: 1.7rem; padding-left: 2.25rem; margin: 2rem 0 0.5rem; }
+    .anio:first-child { margin-top: 0; }
+    .hito { position: relative; padding: 0.9rem 0 0.9rem 2.25rem; display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1.5rem; align-items: baseline; }
+    .hito[hidden] { display: none; }
+    .marca { width: 16px; height: 16px; flex: none; display: inline-block; }
+    .marca--certificacion { background: var(--oro); transform: rotate(45deg) scale(0.8); }
+    .marca--curso { background: var(--fondo); border: 2.5px solid var(--gris); border-radius: 50%; }
+    .hito .marca { position: absolute; left: 0; top: 1.25rem; }
+    .hito__titulo { font-weight: 700; font-size: 1.08rem; margin: 0; }
+    .hito__origen { color: var(--gris); margin: 0; grid-column: 1; }
+    .hito__fecha { color: var(--gris); font-size: 0.92rem; grid-column: 2; grid-row: 1; white-space: nowrap; justify-self: end; }
+    .hito__credencial { grid-column: 2; grid-row: 2; font-size: 0.92rem; font-weight: 700; color: var(--oro); text-underline-offset: 3px; justify-self: end; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* ---------- Logros ---------- */
+    .logros { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.25rem; }
+    .logro { position: relative; }
+    .logro[hidden] { display: none; }
+    .logro__enlace {
+      display: flex; flex-direction: column; gap: 0.6rem; height: 100%;
+      padding: 1.5rem; text-decoration: none;
+      background: var(--superficie); border: 1px solid var(--linea); border-top: 4px solid var(--oro);
+      clip-path: polygon(0 0, calc(100% - 1.5rem) 0, 100% 1.5rem, 100% 100%, 0 100%);
+      transition: background 0.15s, transform 0.15s;
+    }
+    .logro--voluntariado .logro__enlace { border-top-color: var(--carmesi); }
+    .logro--actividad .logro__enlace { border-top-color: var(--hueso); }
+    .logro__enlace:hover { background: var(--superficie-2); transform: translateY(-3px); }
+    .logro__imagen { width: 96px; height: 96px; object-fit: contain; margin-bottom: 0.4rem; }
+    .logro__sello {
+      width: 96px; height: 96px; margin-bottom: 0.4rem; display: grid; place-items: center;
+      background: var(--negro); border: 2px solid var(--oro);
+      clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+      font-family: var(--display); font-style: italic; font-weight: 900; font-size: 2rem; color: var(--oro);
+    }
+    .logro__tipo { font-size: 0.82rem; font-weight: 700; color: var(--oro); }
+    .logro--voluntariado .logro__tipo { color: #F08A8F; }
+    .logro__titulo { margin: 0; font-family: var(--display); font-style: italic; font-weight: 800; font-size: 1.4rem; line-height: 1.1; }
+    .logro__emisor { margin: 0; color: var(--gris); font-size: 0.95rem; }
+    .logro__desc { margin: 0; color: var(--gris); font-size: 0.92rem; }
+    .logro__pie { margin-top: auto; padding-top: 0.5rem; display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9rem; }
+    .logro__verificar { color: var(--oro); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+    .logro__fecha { color: var(--gris); }
+
+    /* ---------- Charlas ---------- */
+    .charlas {
+      background: var(--carmesi-menu); padding: clamp(2rem, 5vw, 3.5rem);
+      display: grid; grid-template-columns: 1.4fr auto; gap: 2rem; align-items: center;
+      clip-path: polygon(0 0, 100% 0, 100% 82%, 97% 100%, 0 100%);
+    }
+    .charlas .seccion__titulo { margin-bottom: 0.75rem; }
+    .charlas > * { min-width: 0; }
+    .seccion__titulo { overflow-wrap: break-word; hyphens: auto; }
+    .charlas p { margin: 0; color: #F1CFC9; max-width: 34em; }
+    .charlas .boton { background: var(--oro); border-color: var(--oro); color: var(--negro); }
+    .charlas .boton:hover { background: var(--hueso); border-color: var(--hueso); }
+
+    /* ---------- Contacto ---------- */
+    .contacto { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+    .contacto__estado { border: 1px solid var(--linea); padding: 0.3rem 0.9rem; }
+    .contacto__titulo {
+      font-family: var(--display); font-style: italic; font-weight: 900;
+      font-size: clamp(2.8rem, 6.5vw, 4.8rem); line-height: 0.92; letter-spacing: -0.015em; margin: 0 0 1.25rem;
+    }
+    .contacto__titulo span { display: block; }
+    .contacto__titulo span:nth-child(2) { color: var(--carmesi); }
+    .contacto__texto { color: var(--gris); margin: 0 0 2rem; max-width: 34em; }
+    .canales { list-style: none; margin: 0 0 1.5rem; padding: 0 0 0 1.25rem; border-left: 3px solid var(--carmesi); display: grid; gap: 0.25rem; }
+    .canal { display: grid; grid-template-columns: 5.5rem 1fr auto; align-items: center; gap: 1rem; padding: 0.55rem 0; }
+    .canal__etiqueta { color: var(--oro); font-weight: 700; font-size: 0.92rem; }
+    .canal__valor { word-break: break-all; text-decoration: none; }
+    a.canal__valor:hover { color: var(--oro); text-decoration: underline; text-underline-offset: 4px; }
+    .copiar {
+      font: inherit; font-size: 0.82rem; font-weight: 700; color: var(--gris);
+      background: none; border: 1px solid var(--linea); padding: 0.25rem 0.7rem; cursor: pointer; min-width: 5.5rem;
+    }
+    .copiar:hover { color: var(--hueso); border-color: var(--gris); }
+    .copiar.copiado { color: var(--negro); background: var(--oro); border-color: var(--oro); }
+    .contacto__hora { color: var(--gris); font-size: 0.95rem; margin: 0; }
+    .contacto__hora strong { color: var(--hueso); font-variant-numeric: tabular-nums; }
+
+    .formulario { background: var(--superficie); border: 1px solid var(--linea); border-top: 4px solid var(--carmesi); padding: clamp(1.5rem, 3vw, 2.25rem); display: grid; gap: 1.25rem; }
+    .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .formulario__cabecera { margin: 0; font-family: var(--display); font-style: italic; font-weight: 800; font-size: 1.5rem; }
+    .campo { display: grid; gap: 0.35rem; }
+    .campo label { font-weight: 700; font-size: 0.92rem; }
+    .campo__opcional { color: var(--gris); font-weight: 400; }
+    .campo input, .campo textarea {
+      font: inherit; color: var(--hueso); background: var(--fondo);
+      border: 1px solid var(--linea); border-bottom: 2px solid var(--linea);
+      padding: 0.7rem 0.85rem; width: 100%; resize: vertical;
+    }
+    .campo input::placeholder, .campo textarea::placeholder { color: #7A675F; }
+    .campo input:focus, .campo textarea:focus { outline: none; border-bottom-color: var(--oro); background: #170C0D; }
+    .campo [aria-invalid="true"] { border-bottom-color: var(--carmesi); }
+    .campo__error { margin: 0; min-height: 0; color: #FF8A8A; font-size: 0.88rem; }
+    .campo__error:empty { display: none; }
+    .formulario__pie { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .formulario__enviar {
+      font-family: var(--display); font-style: italic; font-weight: 800; font-size: 1.25rem;
+      background: var(--carmesi); color: var(--hueso); border: 0; cursor: pointer;
+      padding: 0.65rem 2rem 0.65rem 1.7rem; clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+      transition: background 0.15s, color 0.15s;
+    }
+    .formulario__enviar:hover { background: var(--oro); color: var(--negro); }
+    .formulario__enviar:disabled { opacity: 0.6; cursor: wait; }
+    .formulario__atajo { color: var(--gris); font-size: 0.85rem; display: inline-flex; gap: 0.3rem; align-items: center; }
+    .formulario__contador { margin-left: auto; color: var(--gris); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+    .formulario__estado { margin: 0; font-weight: 700; }
+    .formulario__estado:empty { display: none; }
+    .formulario__estado.ok { color: #6FD6A0; }
+    .formulario__estado.error { color: #FF8A8A; }
+    .pie {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      color: var(--gris); font-size: 0.9rem; padding-block: 2rem 3rem; margin-top: 3.5rem; border-top: 1px solid var(--linea);
+    }
+    .pie ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+
+    /* =================================================================
+       MENÚ A PANTALLA COMPLETA
+       ================================================================= */
+    .menu { position: fixed; inset: 0; z-index: 50; overflow: hidden; color: var(--hueso); }
+    .menu[hidden] { display: none; }
+    /* Primera apertura (al entrar a la página): fondo sólido para que no se vea la página detrás del barrido */
+    .menu.menu--inicial { background: var(--negro); }
+
+    .menu__fondo {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 28% 55%, #B3161F 0%, transparent 70%),
+        var(--carmesi-menu);
+    }
+    /* Losas negras en diagonal */
+    .menu__losa {
+      position: absolute; left: -20%; right: -20%; background: var(--negro);
+    }
+    .menu__losa--a { top: 66%; height: 60vh; transform: rotate(-9deg); opacity: 0.85; }
+    .menu__losa--b { top: -34%; height: 48vh; transform: rotate(-9deg); opacity: 0.55; }
+    .menu__losa--a::before {
+      content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 5px; background: var(--oro);
+    }
+
+    /* Número grande de la sección */
+    .menu__numero {
+      position: absolute; right: -2vw; top: 50%;
+      font-family: var(--display); font-style: italic; font-weight: 900;
+      font-size: 62vh; line-height: 0.8; letter-spacing: -0.04em;
+      color: transparent; -webkit-text-stroke: 2px rgba(237, 227, 209, 0.16);
+      transform: translateY(-50%) rotate(-9deg);
+      pointer-events: none; user-select: none;
+    }
+
+    /* Escenario: imagen, video o emblema animado */
+    .escenario {
+      position: absolute; left: 0; top: 0; bottom: 0; width: 46%;
+      display: grid; place-items: center; pointer-events: none;
+    }
+    .escenario__media { width: min(85%, 560px); max-height: 82vh; object-fit: contain; filter: drop-shadow(0 24px 30px rgba(0,0,0,.5)); }
+    .emblema { width: min(70%, 460px); aspect-ratio: 1; overflow: visible; }
+    .emblema__anillo { transform-origin: 200px 200px; }
+    .emblema__texto { font-family: var(--display); font-style: italic; font-weight: 900; font-size: 150px; letter-spacing: -6px; }
+    .mascota { width: min(78%, 480px); aspect-ratio: 1; overflow: visible; }
+    .masc-cuerpo, .masc-capa, .masc-brazo-der, .masc-ojo, .masc-cursor, .masc-antena-luz, .masc-sombra { transform-box: fill-box; }
+    .brasas { position: absolute; inset: 0; overflow: hidden; }
+
+    /* Mascota interactiva */
+    .escenario { flex-direction: column; }
+    .mascota-zona { position: relative; width: min(78%, 480px); display: grid; place-items: center; }
+    .mascota-boton {
+      pointer-events: auto; background: none; border: 0; padding: 0; cursor: pointer;
+      width: 100%; display: grid; place-items: center; -webkit-tap-highlight-color: transparent;
+    }
+    .mascota-boton .mascota { width: 100%; }
+    .mascota-boton:focus-visible { outline: 3px solid var(--oro); outline-offset: -20px; border-radius: 50%; }
+    .globo {
+      position: absolute; margin: 0; max-width: 17rem; text-align: center;
+      background: var(--hueso); color: var(--negro);
+      font-family: var(--display); font-style: italic; font-weight: 800; font-size: 1.35rem; line-height: 1.15;
+      padding: 0.7rem 1.2rem; filter: drop-shadow(5px 5px 0 var(--negro));
+      clip-path: polygon(4% 0, 100% 0, 96% 82%, 60% 82%, 50% 100%, 44% 82%, 0 82%);
+      padding-bottom: 1.5rem; pointer-events: none;
+    }
+    .globo[hidden] { display: none; }
+    .globo--menu { bottom: 88%; left: 58%; translate: -50% 0; rotate: -4deg; white-space: nowrap; }
+    .mini {
+      position: fixed; right: clamp(0.5rem, 2vw, 1.5rem); bottom: clamp(0.5rem, 2vw, 1.25rem); z-index: 40;
+      display: flex; flex-direction: column; align-items: flex-end;
+    }
+    .mini[hidden] { display: none; }
+    .mini__boton {
+      width: clamp(76px, 8vw, 104px); aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5)); -webkit-tap-highlight-color: transparent;
+    }
+    .mini__boton svg { width: 100%; height: 100%; overflow: visible; }
+    .mini__boton:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; border-radius: 50%; }
+    .globo--mini { position: relative; font-size: 1.05rem; max-width: 13rem; margin-bottom: -0.2rem; margin-right: 1.5rem; rotate: -3deg; }
+    .globo--mini kbd { font-size: 0.75em; border-color: var(--negro); }
+    .brasas i {
+      position: absolute; bottom: -10px; width: 5px; height: 5px; border-radius: 50%;
+      background: var(--oro); box-shadow: 0 0 8px 2px rgba(214, 168, 78, 0.6); opacity: 0;
+    }
+
+    /* Lista de opciones */
+    .menu__opciones {
+      position: absolute; left: 44%; top: 50%; transform: translateY(-54%);
+      list-style: none; margin: 0; padding: 0;
+    }
+    .opcion {
+      position: relative;
+      transform: translateX(var(--x, 0)) rotate(var(--rot, 0deg));
+      transform-origin: left center;
+      margin-top: -0.06em;
+      line-height: 1;
+      font-size: clamp(2.6rem, 7.2vw, 6.2rem);
+      z-index: 1;
+    }
+    .opcion.activa { z-index: 5; }
+    .opcion a {
+      position: relative; display: inline-block;
+      font-family: var(--display); font-style: italic; font-weight: 900;
+      line-height: 1; letter-spacing: -0.035em; white-space: nowrap;
+      text-decoration: none; color: var(--hueso);
+      padding: 0 0.15em; outline: none;
+    }
+    .opcion:nth-child(even) a { color: #E7B7AE; }
+    .opcion:not(.activa) a { opacity: 0.72; }
+    .opcion__escala { display: inline-block; transform-origin: 0% 60%; position: relative; }
+    .opcion.activa .opcion__escala { transform: scale(var(--zoom, 1.3)); }
+
+    /* Cursor en forma de hoja + texto bicolor */
+    .cursor {
+      position: absolute; left: -0.3em; right: -0.28em; top: 0.16em; height: 0.8em;
+      visibility: hidden;
+    }
+    .cursor__sombra, .cursor__hoja { position: absolute; inset: 0; }
+    .cursor__sombra {
+      background: var(--negro);
+      clip-path: polygon(0 62%, 7% 4%, 100% 0, 96% 100%, 5% 96%);
+      transform: translate(0.09em, 0.09em);
+      transform-origin: 10% 50%;
+    }
+    .cursor__hoja {
+      background: var(--oro);
+      clip-path: polygon(0 58%, 8% 8%, 100% 0, 95% 92%, 6% 90%);
+      overflow: hidden;
+    }
+    .cursor__texto {
+      position: absolute; left: 0.3em; top: -0.16em;
+      color: var(--negro); white-space: nowrap; line-height: 1;
+    }
+    .opcion.activa .cursor { visibility: visible; }
+    .opcion.activa a { opacity: 1; color: var(--hueso); }
+    /* El cursor dorado sigue al foco, así que funciona como indicador de foco */
+
+    /* Descripción y ayuda */
+    .menu__desc {
+      position: absolute; right: clamp(1.25rem, 5vw, 4rem); bottom: clamp(3.5rem, 9vh, 5.5rem);
+      margin: 0; max-width: 24rem;
+      background: var(--negro); border-top: 4px solid var(--oro);
+      padding: 0.9rem 1.4rem 1rem;
+      transform: rotate(-3deg);
+      font-family: var(--display); font-style: italic; font-weight: 700; font-size: 1.45rem; line-height: 1.2;
+    }
+    .menu__ayuda {
+      position: absolute; right: clamp(1.25rem, 5vw, 4rem); bottom: 1.25rem; margin: 0;
+      display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--gris);
+    }
+    .menu__arriba {
+      position: absolute; top: 1.5rem; right: clamp(1.25rem, 5vw, 4rem); z-index: 6;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .menu__arriba .sonido { color: #F1CFC9; }
+    .menu__arriba .sonido:hover { color: var(--hueso); }
+    .menu__cerrar {
+      font-family: var(--display); font-style: italic; font-weight: 800; font-size: 1.15rem;
+      background: var(--hueso); color: var(--negro); border: 0;
+      padding: 0.4rem 1.5rem 0.4rem 1.3rem; cursor: pointer;
+      display: inline-flex; gap: 0.6rem; align-items: center;
+      clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+    }
+
+    /* Cortina al cambiar de sección */
+    .cortina {
+      position: fixed; top: -10%; bottom: -10%; left: -40%; width: 180%; z-index: 60; pointer-events: none;
+      background: var(--carmesi);
+      border-left: 6vw solid var(--negro); border-right: 2.5vw solid var(--oro);
+      transform: translateX(-110%) skewX(-14deg);
+    }
+    .cortina.pasa { animation: cortina 0.72s cubic-bezier(.75, 0, .25, 1) both; }
+    @keyframes cortina {
+      0% { transform: translateX(-110%) skewX(-14deg); }
+      45%, 55% { transform: translateX(0) skewX(-14deg); }
+      100% { transform: translateX(110%) skewX(-14deg); }
+    }
+
+    /* Animaciones (solo si el usuario no pidió menos movimiento) */
+    @media (prefers-reduced-motion: no-preference) {
+      .portada__nombre span { animation: subir 0.8s cubic-bezier(.2, .7, .2, 1) both; }
+      .portada__nombre span:nth-child(2) { animation-delay: 0.08s; }
+      @keyframes subir { from { opacity: 0; transform: translateY(0.25em); } }
+
+      .opcion.activa .cursor__sombra, .visor__tab.activa .cursor__sombra { animation: latido 0.9s ease-out infinite; }
+      @keyframes latido {
+        0%, 55%, 100% { transform: translate(0.09em, 0.09em) scale(1); }
+        62% { transform: translate(0.09em, 0.09em) scale(1.06); }
+        72% { transform: translate(0.09em, 0.09em) scale(1); }
+        80% { transform: translate(0.09em, 0.09em) scale(1.035); }
+      }
+      .emblema__anillo--lento { animation: girar 40s linear infinite; }
+      .emblema__anillo--rapido { animation: girar 14s linear infinite reverse; }
+      @keyframes girar { to { transform: rotate(360deg); } }
+      .escenario__flotar { animation: flotar 5s ease-in-out infinite; }
+      /* Mascota: cada parte con su propio ritmo para que se sienta viva */
+      .masc-cuerpo { animation: masc-flotar 3.2s ease-in-out infinite; }
+      .masc-sombra { transform-origin: center; animation: masc-sombra 3.2s ease-in-out infinite; }
+      .masc-capa { transform-origin: 50% 0%; animation: masc-capa 2.6s ease-in-out infinite; }
+      .masc-brazo-der { transform-origin: 50% 10%; animation: masc-saludo 7s ease-in-out infinite; }
+      .masc-ojo { transform-origin: center; animation: masc-parpadeo 4.5s infinite; }
+      .masc-cursor { animation: masc-cursor 1s steps(1) infinite; }
+      .masc-antena-luz { transform-origin: center; animation: masc-luz 1.8s ease-in-out infinite; }
+      @keyframes masc-flotar { 50% { transform: translateY(-14px); } }
+      @keyframes masc-sombra { 50% { transform: scale(0.8); opacity: 0.25; } }
+      @keyframes masc-capa { 0%, 100% { transform: rotate(-2.5deg) skewX(2deg); } 50% { transform: rotate(2.5deg) skewX(-2deg); } }
+      @keyframes masc-saludo {
+        0%, 70%, 100% { transform: rotate(0deg); }
+        74% { transform: rotate(-120deg); } 78% { transform: rotate(-95deg); } 82% { transform: rotate(-125deg); }
+        86% { transform: rotate(-95deg); } 90% { transform: rotate(0deg); }
+      }
+      @keyframes masc-parpadeo { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+      @keyframes masc-cursor { 50% { opacity: 0; } }
+      @keyframes masc-luz { 50% { transform: scale(1.35); opacity: 0.6; } }
+      .globo:not([hidden]) { animation: globo-pop 0.32s cubic-bezier(.2, 1.4, .4, 1) both; }
+      @keyframes globo-pop { from { opacity: 0; scale: 0.6; } }
+      .mini.llegando .mini__boton { animation: mini-llegar 0.75s cubic-bezier(.2, 1.2, .35, 1) both; }
+      @keyframes mini-llegar {
+        0% { transform: translate(160%, 40%) rotate(40deg); }
+        60% { transform: translate(-8%, -18%) rotate(-10deg); }
+        100% { transform: none; }
+      }
+      .mini__boton:hover { animation: mini-saltito 0.5s ease-out; }
+      @keyframes mini-saltito { 40% { transform: translateY(-12px) rotate(-6deg); } }
+      @keyframes flotar { 50% { transform: translateY(-14px); } }
+      .brasas i { animation: brasa var(--d, 7s) linear infinite; animation-delay: var(--t, 0s); }
+      @keyframes brasa {
+        0% { opacity: 0; transform: translate(0, 0); }
+        10% { opacity: 0.9; }
+        100% { opacity: 0; transform: translate(var(--dx, 40px), -105vh); }
+      }
+
+      .menu.abriendo .menu__fondo { animation: barrido 0.42s cubic-bezier(.7, 0, .2, 1) both; }
+      .menu.abriendo .menu__losa { animation: losa 0.55s 0.1s cubic-bezier(.2, .8, .2, 1) both; }
+      .menu.abriendo .opcion { animation: entrar 0.4s cubic-bezier(.2, .9, .2, 1.2) both; animation-delay: calc(0.14s + var(--i) * 0.045s); }
+      .menu.abriendo .escenario { animation: aparecer 0.6s 0.2s ease-out both; }
+      .menu.abriendo .menu__desc { animation: aparecer 0.35s 0.4s ease-out both; }
+      @keyframes barrido {
+        from { clip-path: polygon(0 0, 0 0, -25% 100%, -25% 100%); }
+        to { clip-path: polygon(0 0, 125% 0, 100% 100%, -25% 100%); }
+      }
+      @keyframes losa { from { translate: -100% 0; } }
+
+      /* Cierre: el reflejo de la apertura */
+      .menu.cerrando .opcion { animation: op-salir 0.24s cubic-bezier(.5, 0, .75, 0) both; animation-delay: calc((5 - var(--i)) * 0.03s); }
+      .menu.cerrando .escenario,
+      .menu.cerrando .menu__desc,
+      .menu.cerrando .menu__numero,
+      .menu.cerrando .menu__ayuda,
+      .menu.cerrando .menu__arriba,
+      .menu.cerrando .brasas { animation: desvanecer 0.2s ease-in both; }
+      .menu.cerrando .menu__losa { animation: losa-salir 0.34s 0.06s cubic-bezier(.7, 0, .8, .3) both; }
+      .menu.cerrando .menu__fondo { animation: barrido-salir 0.42s 0.12s cubic-bezier(.7, 0, .2, 1) both; }
+      @keyframes op-salir { to { opacity: 0; translate: 4rem 0; } }
+      @keyframes desvanecer { to { opacity: 0; } }
+      @keyframes losa-salir { to { translate: 100% 0; } }
+      @keyframes barrido-salir {
+        from { clip-path: polygon(0 0, 125% 0, 100% 100%, -25% 100%); }
+        to { clip-path: polygon(125% 0, 125% 0, 100% 100%, 100% 100%); }
+      }
+      @keyframes entrar { from { opacity: 0; translate: 3rem 0; } }
+      @keyframes aparecer { from { opacity: 0; } }
+    }
+
+    /* ---------- Móvil ---------- */
+    @media (max-width: 860px) {
+      .portada__fila { grid-template-columns: 1fr; gap: 1.75rem; }
+      .portada--con-foto { grid-template-columns: 1fr; }
+      .portada__foto { grid-column: 1 !important; grid-row: auto; width: min(62%, 260px); margin-bottom: 1.5rem; order: -1; }
+      .portada__links { justify-content: flex-start; }
+      .visor { grid-template-columns: 1fr; }
+      .visor__lista { flex-direction: row; gap: 1.25rem; overflow-x: auto; padding: 1rem 0.5rem 1rem 0.25rem; }
+      .visor__tab { font-size: 1.7rem; }
+      .visor__ayuda { display: none; }
+      .charlas { grid-template-columns: 1fr; }
+      .contacto { grid-template-columns: 1fr; }
+      .galeria__figura { padding: 1rem 1rem 5.5rem; }
+      .galeria__flecha { top: auto; bottom: 1rem; transform: none; height: 3.5rem; }
+      .canal { grid-template-columns: 1fr auto; }
+      .canal__etiqueta { grid-column: 1 / -1; }
+      .formulario__atajo { display: none; }
+      .hito { grid-template-columns: 1fr; }
+      .hito__fecha, .hito__credencial { grid-column: 1; grid-row: auto; justify-self: start; }
+      .nav__boton kbd, .menu__cerrar kbd, .menu__ayuda, .sonido__texto { display: none; }
+      .nav { gap: 0.5rem; }
+      .nav__marca { font-size: 1rem; }
+      .nav__acciones { gap: 0.35rem; }
+      .nav__boton { font-size: 1.05rem; padding: 0.4rem 1.2rem 0.4rem 1rem; }
+      .idioma { padding: 0.25rem 0.65rem; }
+      .sonido { padding: 0.4rem; }
+      .escenario { width: 100%; height: 26%; bottom: auto; top: 4.5rem; }
+      .emblema { width: 62vw; height: auto; }
+      .escenario__media { max-height: 100%; }
+      .menu__opciones { left: 1.75rem; top: 63%; }
+      .opcion { --zoom: 1.15; font-size: clamp(2.3rem, 11vw, 3.6rem); margin-top: 0.08em; transform: rotate(calc(var(--rot, 0deg) * 0.5)); }
+      .menu__numero { font-size: 40vh; right: -6vw; top: 62%; }
+      .mascota-zona { width: auto; height: 100%; }
+      .mascota-boton { width: auto; height: 100%; }
+      .mascota-boton .mascota { width: auto; height: 100%; }
+      .globo--menu { bottom: auto; top: 2%; left: 64%; translate: 0 0; white-space: normal; font-size: 1rem; width: max-content; max-width: 9.5rem; padding: 0.5rem 0.8rem 1.2rem; }
+      .menu__desc { left: 1.25rem; right: 1.25rem; bottom: 1.25rem; font-size: 1.15rem; max-width: none; }
+    }
+    @media (max-width: 380px) {
+      .nav__marca { font-size: 0.85rem; }
+      .nav__boton { padding: 0.4rem 1rem 0.4rem 0.85rem; }
+    }
+    @media (max-width: 340px) {
+      .nav__marca { display: none; }
+      .nav { justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="contenedor">
+    <nav class="nav" aria-label="Principal">
+      <a class="nav__marca" href="#">franciscorequena.dev</a>
+      <div class="nav__acciones">
+        <button class="idioma" type="button"><span class="idioma__codigo"></span></button>
+        <button class="sonido" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor" stroke="none"/>
+            <path class="sonido__ondas" d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/>
+            <path class="sonido__x" d="M16 9l6 6M22 9l-6 6"/>
+          </svg>
+          <span class="sonido__texto" data-i18n="sonido">Sonido</span>
+        </button>
+        <button class="nav__boton" id="abrir-menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">
+          <span data-i18n="menu">Menú</span> <kbd>M</kbd>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ======== MENÚ A PANTALLA COMPLETA ======== -->
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú" data-i18n-aria="menu" hidden>
+    <div class="menu__fondo" aria-hidden="true"></div>
+    <div class="menu__losa menu__losa--b" aria-hidden="true"></div>
+    <div class="menu__losa menu__losa--a" aria-hidden="true"></div>
+    <div class="brasas" id="brasas" aria-hidden="true"></div>
+    <div class="menu__numero" id="menu-numero" aria-hidden="true">01</div>
+
+    <div class="escenario" id="escenario" aria-hidden="true"></div>
+
+    <div class="menu__arriba">
+      <button class="idioma" type="button"><span class="idioma__codigo"></span></button>
+      <button class="sonido" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor" stroke="none"/>
+          <path class="sonido__ondas" d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/>
+          <path class="sonido__x" d="M16 9l6 6M22 9l-6 6"/>
+        </svg>
+        <span class="sonido__texto" data-i18n="sonido">Sonido</span>
+      </button>
+      <button class="menu__cerrar" id="cerrar-menu"><span data-i18n="cerrar">Cerrar</span> <kbd>Esc</kbd></button>
+    </div>
+
+    <nav aria-label="Secciones" data-i18n-aria="secciones">
+      <ul class="menu__opciones" id="menu-opciones"></ul>
+    </nav>
+
+    <p class="menu__desc" aria-live="polite" id="menu-desc"></p>
+    <p class="menu__ayuda" data-i18n="menuAyuda"></p>
+  </div>
+  <div class="cortina" id="cortina" aria-hidden="true"></div>
+
+  <!-- ======== MASCOTA QUE ESPERA EN LA PÁGINA ======== -->
+  <div class="mini" id="mini" hidden>
+    <p class="globo globo--mini" id="globo-mini" role="status" hidden></p>
+    <button class="mini__boton" id="mini-boton" type="button"></button>
+  </div>
+
+  <!-- ======== PANTALLA INICIAL ======== -->
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-titulo" hidden>
+    <div class="intro__franja" aria-hidden="true"></div>
+    <div class="intro__idioma"><button class="idioma" type="button"><span class="idioma__codigo"></span></button></div>
+    <div class="intro__contenido">
+      <p class="intro__dominio">franciscorequena.dev</p>
+      <h2 class="intro__titulo" id="intro-titulo" data-i18n="introTitulo">Antes de entrar</h2>
+      <p class="intro__texto" id="intro-texto"></p>
+      <div class="intro__opciones" id="intro-opciones"></div>
+      <button class="intro__entrar" id="intro-entrar"><span data-i18n="entrar">Entrar</span> <kbd>Enter</kbd></button>
+      <p class="intro__ayuda" data-i18n="introAyuda">Puedes cambiarlo cuando quieras con el botón de sonido.</p>
+    </div>
+  </div>
+
+  <!-- ======== GALERÍA DE CAPTURAS ======== -->
+  <div class="galeria" id="galeria" role="dialog" aria-modal="true" aria-label="Capturas del proyecto" data-i18n-aria="capturas" hidden>
+    <div class="galeria__barra">
+      <p class="galeria__titulo" id="galeria-titulo"></p>
+      <span class="galeria__contador" id="galeria-contador"></span>
+      <button class="menu__cerrar" id="galeria-cerrar"><span data-i18n="cerrar">Cerrar</span> <kbd>Esc</kbd></button>
+    </div>
+    <figure class="galeria__figura">
+      <img id="galeria-img" alt="">
+      <figcaption id="galeria-texto"></figcaption>
+    </figure>
+    <button class="galeria__flecha galeria__flecha--ant" id="galeria-ant" aria-label="Captura anterior" data-i18n-aria="anterior">‹</button>
+    <button class="galeria__flecha galeria__flecha--sig" id="galeria-sig" aria-label="Captura siguiente" data-i18n-aria="siguiente">›</button>
+  </div>
+
+  <main>
+    <!-- ======== PORTADA ======== -->
+    <section class="portada contenedor" id="inicio">
+      <p class="portada__estado" id="estado"></p>
+      <h1 class="portada__nombre" id="nombre"></h1>
+      <figure class="portada__foto" id="foto" hidden><img alt="" id="foto-img"></figure>
+      <div class="portada__fila">
+        <p class="portada__bio" id="bio"></p>
+        <div class="portada__links" id="links"></div>
+      </div>
+    </section>
+
+    <!-- ======== PROYECTOS ======== -->
+    <section class="seccion contenedor" id="proyectos">
+      <div class="seccion__cabecera">
+        <h2 class="seccion__titulo" data-i18n="proyectos">Proyectos</h2>
+        <p class="seccion__nota" data-i18n="proyectosNota">Los que construí y en los que colaboré.</p>
+      </div>
+      <div class="visor" id="visor">
+        <div>
+          <div class="visor__lista" id="visor-lista" role="tablist" aria-label="Proyectos" data-i18n-aria="proyectos" aria-orientation="vertical"></div>
+          <p class="visor__ayuda" data-i18n="visorAyuda"></p>
+        </div>
+        <article class="visor__panel" id="visor-panel" role="tabpanel"></article>
+      </div>
+    </section>
+
+    <!-- ======== CURSOS Y CERTIFICACIONES ======== -->
+    <section class="seccion contenedor" id="aprendizaje">
+      <div class="seccion__cabecera">
+        <h2 class="seccion__titulo" data-i18n="formacion">Formación</h2>
+        <div class="filtros" role="group" aria-label="Filtrar" data-i18n-aria="filtrar">
+          <button class="filtro" data-filtro="todo" aria-pressed="true" data-i18n="todo">Todo</button>
+          <button class="filtro" data-filtro="certificacion" aria-pressed="false" data-i18n="certificaciones">Certificaciones</button>
+          <button class="filtro" data-filtro="curso" aria-pressed="false" data-i18n="cursos">Cursos</button>
+        </div>
+      </div>
+      <div class="leyenda">
+        <span><i class="marca marca--certificacion" aria-hidden="true"></i> <span data-i18n="certificacion">Certificación</span></span>
+        <span><i class="marca marca--curso" aria-hidden="true"></i> <span data-i18n="curso">Curso</span></span>
+      </div>
+      <ol class="linea-tiempo" id="linea-tiempo"></ol>
+    </section>
+
+    <!-- ======== LOGROS ======== -->
+    <section class="seccion contenedor" id="logros">
+      <div class="seccion__cabecera">
+        <h2 class="seccion__titulo" data-i18n="logros">Logros</h2>
+        <div class="filtros" role="group" aria-label="Filtrar logros" data-i18n-aria="filtrarLogros" id="filtros-logros"></div>
+      </div>
+      <ul class="logros" id="lista-logros"></ul>
+    </section>
+
+    <!-- ======== CHARLAS ======== -->
+    <section class="seccion contenedor" id="presentaciones">
+      <div class="charlas">
+        <div>
+          <h2 class="seccion__titulo" data-i18n="presentaciones">Presentaciones</h2>
+          <p data-i18n="presentacionesTexto"></p>
+        </div>
+        <a class="boton" href="/slides/" data-i18n="verPresentaciones">Ver presentaciones</a>
+      </div>
+    </section>
+
+    <!-- ======== CONTACTO ======== -->
+    <section class="seccion contenedor" id="contacto">
+      <div class="contacto">
+        <div class="contacto__lado">
+          <p class="portada__estado contacto__estado" id="contacto-estado"></p>
+          <h2 class="contacto__titulo"><span data-i18n="contactoTitulo1">¿Tienes una idea?</span><span data-i18n="contactoTitulo2">Hablemos.</span></h2>
+          <p class="contacto__texto" data-i18n="contactoTexto"></p>
+          <ul class="canales" id="canales"></ul>
+          <p class="contacto__hora" id="contacto-hora"></p>
+        </div>
+
+        <form class="formulario" id="formulario" novalidate>
+          <p class="formulario__cabecera" data-i18n="nuevoMensaje">Nuevo mensaje</p>
+          <!-- Trampa anti-spam: invisible para personas; si un bot la llena, el mensaje se descarta -->
+          <div class="trampa" aria-hidden="true"><label>No llenar <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+          <div class="campo">
+            <label for="f-nombre" data-i18n="fNombre">Nombre</label>
+            <input id="f-nombre" name="nombre" type="text" autocomplete="name" data-i18n-ph="fNombrePh" required>
+            <p class="campo__error" id="e-nombre"></p>
+          </div>
+          <div class="campo">
+            <label for="f-email" data-i18n="fCorreo">Correo</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" data-i18n-ph="fCorreoPh" required>
+            <p class="campo__error" id="e-email"></p>
+          </div>
+          <div class="campo">
+            <label for="f-asunto"><span data-i18n="fAsunto">Asunto</span> <span class="campo__opcional" data-i18n="opcional">(opcional)</span></label>
+            <input id="f-asunto" name="asunto" type="text" data-i18n-ph="fAsuntoPh">
+          </div>
+          <div class="campo">
+            <label for="f-mensaje" data-i18n="fMensaje">Mensaje</label>
+            <textarea id="f-mensaje" name="mensaje" rows="6" maxlength="5000" data-i18n-ph="fMensajePh" required></textarea>
+            <p class="campo__error" id="e-mensaje"></p>
+          </div>
+          <div class="formulario__pie">
+            <button class="formulario__enviar" type="submit" id="f-enviar" data-i18n="enviar">Enviar mensaje</button>
+            <span class="formulario__atajo"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+            <span class="formulario__contador" id="f-contador">0 / 5000</span>
+          </div>
+          <p class="formulario__estado" id="f-estado" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contenedor pie">
+    <span id="copy"></span>
+    <ul id="pie-links"></ul>
+  </footer>
+
+  <script>
+    /* =====================================================================
+       ✏️  EDITA SOLO ESTA PARTE
+       Cambia los textos entre comillas por los tuyos. Para agregar otro
+       proyecto, curso o certificación, copia un bloque { ... }, pégalo
+       debajo (separado por una coma) y cambia sus datos.
+       ===================================================================== */
+    const datos = {
+      nombre: ["Francisco", "Requena"],
+      // Los textos con { es: "...", en: "..." } tienen versión en español y en inglés.
+      estado: { es: "Disponible para prácticas", en: "Open to internships" },   // "" para ocultarlo
+      bio: {
+        es: "Estudiante de 8.º ciclo de <strong>Ingeniería Informática</strong> en la Universidad Ricardo Palma y miembro de la comunidad <strong>Cloud Native Lima</strong>. Me apasiona la tecnología y estoy construyendo mi camino hacia <strong>DevOps</strong>: Linux, contenedores, Kubernetes y automatización en la nube.",
+        en: "8th-semester <strong>Computer Engineering</strong> student at Universidad Ricardo Palma and member of the <strong>Cloud Native Lima</strong> community. I'm passionate about technology and building my path toward <strong>DevOps</strong>: Linux, containers, Kubernetes and cloud automation."
+      },
+      correo: "fraciscorequenachino@gmail.com",
+      foto: "img/foto-perfil.jpg",                      // déjalo en "" para no mostrar foto
+      github: "https://github.com/Requiemrc",
+      linkedin: "https://www.linkedin.com/in/franrequena",
+      cv: "",                                          // vacío = sin botón de descarga de CV
+
+      // 📨 Formulario de contacto. GitHub Pages no puede enviar correos por sí solo:
+      //   - Sin endpoint: al enviar se abre la app de correo del visitante con el mensaje listo.
+      //   - Con endpoint (recomendado): crea un formulario gratis en formspree.io y pega aquí
+      //     su URL, ej. "https://formspree.io/f/abcdwxyz". Los mensajes te llegan al correo.
+      formulario: { endpoint: "" },
+
+      // Tus proyectos, en el orden en que aparecen en el visor.
+      //   rol: "Autor" o "Colaborador"
+      //   aporte: qué hiciste TÚ (clave en los proyectos donde colaboraste)
+      //   media: captura, GIF o video (ej. "img/stuhbit.png" o "img/stuhbit.mp4"). Opcional.
+      proyectos: [
+        {
+          titulo: "Stuhbit",
+          rol: { es: "Autor", en: "Author" },
+          tipo: { es: "App móvil (Android)", en: "Mobile app (Android)" },
+          periodo: "2026-2",
+          descripcion: {
+            es: "App para organizar el horario de estudio: cronograma de bloques por curso, temporizador de enfoque (Pomodoro), apuntes, sincronización con calendarios externos y un asistente con IA. Proyecto final del curso IF-1103.",
+            en: "App to organize study time: course-based study blocks, a focus timer (Pomodoro), notes, sync with external calendars and an AI assistant. Final project for course IF-1103."
+          },
+          aporte: {
+            es: "Desarrollo de la app de punta a punta: pantallas y navegación, estado con Redux Toolkit, autenticación y datos con Supabase, asistente con Gemini (Firebase AI Logic), monitoreo de errores con Sentry y el pipeline de builds del APK con EAS.",
+            en: "End-to-end development of the app: screens and navigation, state with Redux Toolkit, authentication and data with Supabase, a Gemini assistant (Firebase AI Logic), error monitoring with Sentry and the APK build pipeline with EAS."
+          },
+          tecnologias: ["React Native", "Expo", "Redux Toolkit", "Supabase", "Firebase AI · Gemini", "Zod", "Sentry", "EAS Build"],
+          codigo: "",                                  // ✏️ enlace al repo si es público
+          demo: "https://expo.dev/accounts/requiemrc/projects/Stuhbit-nuevo/builds/aac25251-cb2e-48ef-80a7-f1a2c9bc85bb",
+          textoDemo: { es: "Descargar APK", en: "Download APK" },
+          media: "img/stuhbit.jpg",
+          galeria: [                                   // se ven con F o con el botón "Ver capturas"
+            { src: "img/galeria/stuhbit-1-login.jpg", texto: { es: "Inicio de sesión", en: "Sign in" } },
+            { src: "img/galeria/stuhbit-2-cronograma.jpg", texto: { es: "Cronograma del día", en: "Daily schedule" } },
+            { src: "img/galeria/stuhbit-3-enfoque.jpg", texto: { es: "Temporizador de enfoque", en: "Focus timer" } },
+            { src: "img/galeria/stuhbit-4-calendario.jpg", texto: { es: "Calendario académico", en: "Academic calendar" } },
+            { src: "img/galeria/stuhbit-5-apuntes.jpg", texto: { es: "Apuntes", en: "Notes" } },
+            { src: "img/galeria/stuhbit-6-perfil.jpg", texto: { es: "Perfil y ajustes", en: "Profile and settings" } }
+          ]
+        },
+        {
+          titulo: "Masterly",
+          rol: { es: "Colaborador", en: "Contributor" },
+          tipo: { es: "Web: ecommerce y gestión interna", en: "Web: e-commerce and internal management" },
+          periodo: { es: "Ago – Dic 2026", en: "Aug – Dec 2026" },
+          descripcion: {
+            es: "Tienda en línea y sistema de gestión interna para una marca de ropa: catálogo y pedidos, almacén y kárdex, órdenes de producción, facturación, proveedores y control de asistencia del personal.",
+            en: "Online store and internal management system for a clothing brand: catalog and orders, warehouse and inventory ledger, production orders, invoicing, suppliers and staff attendance."
+          },
+          aporte: {
+            es: "Diseño e implementación del frontend siguiendo Atomic Design, con componentes reutilizables en toda la tienda y el panel interno. También desarrollé el registro e inicio de sesión con Google.",
+            en: "Designed and built the frontend following Atomic Design, with reusable components across the store and the internal dashboard. I also built sign-up and sign-in with Google."
+          },
+          tecnologias: ["React", "Vite", "Tailwind CSS", "Atomic Design", "Google OAuth", "Node.js", "Express", "MongoDB"],
+          codigo: "",
+          demo: "",
+          media: "img/masterly.jpg",
+          galeria: [
+            { src: "img/galeria/masterly-1-tienda.jpg", texto: { es: "Portada de la tienda", en: "Store home page" } },
+            { src: "img/galeria/masterly-2-colecciones.jpg", texto: { es: "Colecciones", en: "Collections" } },
+            { src: "img/galeria/masterly-3-movil.jpg", texto: { es: "Versión móvil", en: "Mobile version" } }
+          ]
+        },
+        {
+          titulo: "InfoWebCastillo",
+          rol: { es: "Colaborador", en: "Contributor" },
+          tipo: { es: "Web: sistema para empresa de eventos", en: "Web: system for an events company" },
+          periodo: { es: "Mar – Jul 2026", en: "Mar – Jul 2026" },
+          descripcion: {
+            es: "Sitio y sistema de gestión para una empresa de eventos: catálogo de servicios, locales y extras, solicitudes de clientes, generación de proformas y panel de administración con reportes en tiempo real.",
+            en: "Website and management system for an events company: catalog of services, venues and extras, client requests, quote generation and an admin dashboard with real-time reports."
+          },
+          aporte: {
+            es: "Desarrollé completo el módulo de Casas (los locales para eventos): la API en Express y MongoDB para crearlas, editarlas, activarlas y eliminarlas, la carga de galerías de fotos con portada, la página pública y su panel de administración. También diseñé la aplicación móvil.",
+            en: "I built the entire Venues module: the Express and MongoDB API to create, edit, activate and delete venues, photo gallery uploads with a cover image, the public page and its admin panel. I also designed the mobile app."
+          },
+          tecnologias: ["React", "Vite", "Node.js", "Express", "MongoDB", "Socket.IO", "Render", "Vercel"],
+          codigo: "",
+          demo: "",
+          media: "img/infowebcastillo.jpg",
+          galeria: [
+            { src: "img/galeria/infowebcastillo-1-nosotros.jpg", texto: { es: "Página Nosotros", en: "About page" } },
+            { src: "img/galeria/infowebcastillo-2-contacto.jpg", texto: { es: "Formulario de cotización", en: "Quote request form" } },
+            { src: "img/galeria/infowebcastillo-3-panel-admin.jpg", texto: { es: "Acceso al panel administrativo", en: "Admin panel sign-in" } },
+            { src: "img/galeria/infowebcastillo-4-movil.jpg", texto: { es: "Versión móvil", en: "Mobile version" } }
+          ]
+        }
+      ],
+
+      // tipo: "certificacion" o "curso". fecha: "AAAA-MM".
+      aprendizaje: [
+        { tipo: "certificacion", titulo: "GitHub Foundations", origen: "GitHub", fecha: "2026-08", credencial: "" },
+        { tipo: "certificacion", titulo: "C1 Advanced", origen: "Cambridge Assessment English", fecha: "2024-03", credencial: "" },
+        // Fecha "AAAA-MM". Los que no tengan fecha salen al final, en "Otros cursos".
+        { tipo: "curso", titulo: "Introduction to Linux (LFS101)", origen: "The Linux Foundation", fecha: "2025-03", credencial: "" },
+        { tipo: "curso", titulo: "Microsoft Azure Administrator", origen: "Microsoft Learn", fecha: "2026-07", credencial: "" },
+        { tipo: "curso", titulo: "AWS Academy Cloud Foundations", origen: "AWS Academy · URP", fecha: "2026-10", credencial: "" },
+        { tipo: "curso", titulo: "Claude Code 101", origen: "Anthropic Academy", fecha: "2026-10", credencial: "" },
+        { tipo: "curso", titulo: "Claude Platform 101", origen: "Anthropic Academy", fecha: "2026-10", credencial: "" }
+      ]
+    };
+
+    // 🏅 Logros: insignias, voluntariados y actividades.
+    //   tipo: "insignia", "voluntariado" o "actividad"
+    //   enlace: la página pública donde se verifica
+    //   imagen: URL de la imagen del badge (en Credly: clic derecho sobre la insignia > Copiar dirección de imagen)
+    const logros = [
+      {
+        tipo: "voluntariado",
+        titulo: "Contributor: KCD Lima Perú 2025",
+        emisor: "The Linux Foundation",
+        fecha: "2025",
+        descripcion: { es: "Ponentes y voluntarios que hicieron posible la segunda edición del Kubernetes Community Days en Perú.", en: "Awarded to the speakers and volunteers who made the second Kubernetes Community Days in Peru possible." },
+        enlace: "https://www.credly.com/badges/640c8f51-584f-45d8-afc3-055ffdebceef/public_url",
+        imagen: "https://images.credly.com/images/f77f8134-96cd-4784-84c0-f0f621e99055/linkedin_thumb_blob"
+      },
+      {
+        tipo: "insignia",
+        titulo: "AWS Academy Graduate: Cloud Developing",
+        emisor: "Amazon Web Services Training and Certification",
+        fecha: "2026-11",
+        descripcion: { es: "Curso completo de AWS Academy Cloud Developing.", en: "Completed the AWS Academy Cloud Developing course." },
+        enlace: "https://www.credly.com/badges/a22904e5-4258-416d-9806-1ac6dcd512e8/public_url",
+        imagen: "https://images.credly.com/images/bb3211c0-a562-44ec-a8b5-df54deb0e5e9/linkedin_thumb_blob"
+      },
+      {
+        tipo: "voluntariado",
+        titulo: "Volunteer: KCD Lima Perú 2026",
+        emisor: "Kubernetes Community Days Lima",
+        fecha: "2026-08",
+        descripcion: { es: "Voluntario oficial del KCD Lima Perú 2026: apoyo en planificación, coordinación, logística y operación del evento.", en: "Official volunteer at KCD Lima Peru 2026: support with planning, coordination, logistics and on-site operations." },
+        enlace: "https://credentials.certdirectory.io/verify/CRD-GZD3QXTU",
+        imagen: "img/badges/kcd-lima-2026-volunteer.png"
+      }
+    ];
+
+    // 🎮 Menú. rot = inclinación en grados, x = desplazamiento horizontal.
+    // Juega con estos números para cambiar la "forma" del menú.
+    const opcionesMenu = [
+      { texto: { es: "Inicio", en: "Home" }, destino: "#inicio", rot: -14, x: "0.2em",
+        desc: { es: "Volver a la portada.", en: "Back to the top." } },
+      { texto: { es: "Proyectos", en: "Projects" }, destino: "#proyectos", rot: -9, x: "-0.35em",
+        desc: { es: "Lo que he construido, con código y demo.", en: "What I've built, with code and demos." } },
+      { texto: { es: "Formación", en: "Education" }, destino: "#aprendizaje", rot: -12, x: "0.05em",
+        desc: { es: "Cursos y certificaciones, en orden.", en: "Courses and certifications, in order." } },
+      { texto: { es: "Logros", en: "Achievements" }, destino: "#logros", rot: -7, x: "0.15em",
+        desc: { es: "Insignias, voluntariados y actividades.", en: "Badges, volunteering and activities." } },
+      { texto: { es: "Presentaciones", en: "Slides" }, destino: "/slides/", rot: -4, x: "-0.2em",
+        desc: { es: "Diapositivas de mis exposiciones del curso.", en: "Slides from my course presentations." } },
+      { texto: { es: "Contacto", en: "Contact" }, destino: "#contacto", rot: -10, x: "0.3em",
+        desc: { es: "Escríbeme para prácticas o proyectos.", en: "Write to me about internships or projects." } }
+    ];
+
+    // 🎞️ Sección de presentaciones (tu proyecto /slides/). false = se oculta en la página y en el menú.
+    const mostrarPresentaciones = true;
+
+    // 🖼️ Lo que se ve al lado del menú.
+    //   tipo: "mascota" → tu mascota animada (por defecto)
+    //   tipo: "emblema" → un sello animado con tus iniciales
+    //   tipo: "imagen"  → src: "img/personaje.png" (PNG con fondo transparente o GIF)
+    //   tipo: "video"   → src: "img/personaje.webm" (WebM con transparencia o MP4)
+    const escena = { tipo: "mascota", src: "", iniciales: "FR" };
+    // 🤖 Nombre de la mascota (guiño a Sanguinius, primarca de los Ángeles Sangrientos)
+    const nombreMascota = "Sangui";
+
+    // 🔊 Sonidos. Si un archivo no existe, simplemente no suena. volumen: 0 a 1.
+    const sonidos = {
+      mover: "sfx/mover.wav",
+      abrir: "sfx/abrir.wav",
+      cerrar: "sfx/cerrar.wav",  // al cerrar el menú
+      ir:    "sfx/ir.wav",
+      volumen: 0.4
+    };
+
+    // 🎵 Música de fondo en bucle. Déjala en "" para no tener música.
+    const musica = { src: "sfx/musica.mp3", volumen: 0.22 };
+
+    // 🚪 Pantalla inicial para elegir música y efectos. ¿Cuándo aparece?
+    //   "primera" = solo la primera visita (recuerda la elección)
+    //   "sesion"  = una vez cada vez que se abre el navegador
+    //   "siempre" = en cada visita (útil mientras pruebas)
+    const mostrarIntro = "primera";
+    /* =====================================================================
+       Fin de la parte editable. Lo de abajo arma la página automáticamente.
+       ===================================================================== */
+
+    const $ = (id) => document.getElementById(id);
+    /* =====================================================================
+       🌐 IDIOMA. Textos de la interfaz en español e inglés.
+       ===================================================================== */
+    const UI = {
+      es: {
+        titulo: "Francisco Requena · Desarrollador", descripcion: "Portafolio de Francisco Requena: proyectos, cursos y certificaciones.",
+        sonido: "Sonido", menu: "Menú", cerrar: "Cerrar", secciones: "Secciones",
+        menuAyuda: "<kbd>↑</kbd><kbd>↓</kbd> elegir <kbd>Enter</kbd> ir <kbd>Esc</kbd> cerrar",
+        introTitulo: "Antes de entrar", entrar: "Entrar", introAyuda: "Puedes cambiarlo cuando quieras con el botón de sonido.",
+        introTextoMusica: "Esta página tiene música y efectos de sonido. ¿Quieres escucharlos?",
+        introTextoEfectos: "Esta página tiene efectos de sonido. ¿Quieres escucharlos?",
+        musica: "Música", efectos: "Efectos de sonido", si: "Sí", no: "No",
+        capturas: "Capturas del proyecto", anterior: "Captura anterior", siguiente: "Captura siguiente",
+        proyectos: "Proyectos", proyectosNota: "Los que construí y en los que colaboré.",
+        visorAyuda: "<kbd>←</kbd><kbd>→</kbd> cambiar proyecto <kbd>F</kbd> pantalla completa",
+        verCapturas: "Ver capturas", miAporte: "Mi aporte", verCodigo: "Ver código", verDemo: "Ver demo",
+        formacion: "Formación", filtrar: "Filtrar", todo: "Todo", certificaciones: "Certificaciones", cursos: "Cursos",
+        certificacion: "Certificación", curso: "Curso", otrosCursos: "Otros cursos", verCredencial: "Ver credencial",
+        logros: "Logros", filtrarLogros: "Filtrar logros", verificar: "Verificar",
+        tipo_insignia: "Insignia", tipo_voluntariado: "Voluntariado", tipo_actividad: "Actividad",
+        tipos_insignia: "Insignias", tipos_voluntariado: "Voluntariados", tipos_actividad: "Actividades",
+        presentaciones: "Presentaciones", verPresentaciones: "Ver presentaciones",
+        presentacionesTexto: "Diapositivas de mis exposiciones en la universidad, hechas en HTML y publicadas con GitHub Pages.",
+        contactoTitulo1: "¿Tienes una idea?", contactoTitulo2: "Hablemos.",
+        contactoTexto: "Cuéntame tu proyecto o la oportunidad que tienes en mente. Escríbeme por el formulario o por cualquiera de estos canales.",
+        hora: "En Lima, Perú, son las {hora} (UTC−5)",
+        canalCorreo: "Correo", copiar: "Copiar", copiado: "Copiado",
+        nuevoMensaje: "Nuevo mensaje", fNombre: "Nombre", fNombrePh: "¿Cómo te llamas?", fCorreo: "Correo", fCorreoPh: "tu@correo.com",
+        fAsunto: "Asunto", opcional: "(opcional)", fAsuntoPh: "Prácticas, proyecto, consulta…", fMensaje: "Mensaje", fMensajePh: "Cuéntame de tu proyecto…",
+        enviar: "Enviar mensaje", enviando: "Enviando…",
+        errNombre: "Escribe tu nombre.", errCorreo: "Escribe un correo válido, por ejemplo nombre@correo.com.", errMensaje: "Escribe un mensaje de al menos 10 caracteres.",
+        asuntoPorDefecto: "Mensaje de {nombre} desde tu portafolio",
+        okMailto: "Se abrió tu app de correo con el mensaje listo. Solo falta enviarlo.",
+        okEnviado: "Mensaje enviado. Te responderé a tu correo.", errEnvio: "No se pudo enviar el mensaje. Escríbeme directo a {correo}.",
+        contactar: "Contactar", descargarCV: "Descargar CV", fotoDe: "Foto de {nombre}", capturaDe: "Captura de {titulo}",
+        silenciar: "Silenciar música y sonidos", activar: "Activar música y sonidos",
+        cambiarIdioma: "View in English",
+        hablarMascota: "Hablar con {nombre}", abrirMenuMini: "{nombre}: abrir el menú",
+        saludo: "¡Hola, soy {nombre}!", saludoOtraVez: "¡Hola de nuevo!",
+        pistaTeclado: "Pulsa <kbd>M</kbd> para volver al menú", pistaTactil: "Tócame para volver al menú",
+        frases: ["¡Por el Emperador!", "Mi deber es servir.", "En mi máquina sí funciona.", "kubectl apply -f ánimo.yaml",
+                 "¿Ya hiciste commit?", "Desplegando a producción… un viernes.", "Contenedores listos, señor.",
+                 "Sin pruebas no hay gloria.", "Todo está en verde.", "¡No toques mi antena!"], meses: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+      },
+      en: {
+        titulo: "Francisco Requena · Developer", descripcion: "Portfolio of Francisco Requena: projects, courses and certifications.",
+        sonido: "Sound", menu: "Menu", cerrar: "Close", secciones: "Sections",
+        menuAyuda: "<kbd>↑</kbd><kbd>↓</kbd> choose <kbd>Enter</kbd> go <kbd>Esc</kbd> close",
+        introTitulo: "Before you enter", entrar: "Enter", introAyuda: "You can change this anytime with the sound button.",
+        introTextoMusica: "This page has music and sound effects. Would you like to hear them?",
+        introTextoEfectos: "This page has sound effects. Would you like to hear them?",
+        musica: "Music", efectos: "Sound effects", si: "Yes", no: "No",
+        capturas: "Project screenshots", anterior: "Previous screenshot", siguiente: "Next screenshot",
+        proyectos: "Projects", proyectosNota: "The ones I built and the ones I contributed to.",
+        visorAyuda: "<kbd>←</kbd><kbd>→</kbd> change project <kbd>F</kbd> full screen",
+        verCapturas: "View screenshots", miAporte: "My contribution", verCodigo: "View code", verDemo: "View demo",
+        formacion: "Education", filtrar: "Filter", todo: "All", certificaciones: "Certifications", cursos: "Courses",
+        certificacion: "Certification", curso: "Course", otrosCursos: "Other courses", verCredencial: "View credential",
+        logros: "Achievements", filtrarLogros: "Filter achievements", verificar: "Verify",
+        tipo_insignia: "Badge", tipo_voluntariado: "Volunteering", tipo_actividad: "Activity",
+        tipos_insignia: "Badges", tipos_voluntariado: "Volunteering", tipos_actividad: "Activities",
+        presentaciones: "Slides", verPresentaciones: "View slides",
+        presentacionesTexto: "Slides from my university presentations, built in HTML and published with GitHub Pages.",
+        contactoTitulo1: "Got an idea?", contactoTitulo2: "Let's talk.",
+        contactoTexto: "Tell me about your project or the opportunity you have in mind. Write to me using the form or any of these channels.",
+        hora: "It's {hora} in Lima, Peru (UTC−5)",
+        canalCorreo: "Email", copiar: "Copy", copiado: "Copied",
+        nuevoMensaje: "New message", fNombre: "Name", fNombrePh: "What's your name?", fCorreo: "Email", fCorreoPh: "you@email.com",
+        fAsunto: "Subject", opcional: "(optional)", fAsuntoPh: "Internship, project, question…", fMensaje: "Message", fMensajePh: "Tell me about your project…",
+        enviar: "Send message", enviando: "Sending…",
+        errNombre: "Enter your name.", errCorreo: "Enter a valid email, for example name@email.com.", errMensaje: "Write a message of at least 10 characters.",
+        asuntoPorDefecto: "Message from {nombre} via your portfolio",
+        okMailto: "Your email app opened with the message ready. Just hit send.",
+        okEnviado: "Message sent. I'll reply to your email.", errEnvio: "The message couldn't be sent. Email me directly at {correo}.",
+        contactar: "Contact me", descargarCV: "Download CV", fotoDe: "Photo of {nombre}", capturaDe: "Screenshot of {titulo}",
+        silenciar: "Mute music and sounds", activar: "Turn on music and sounds",
+        cambiarIdioma: "Ver en español",
+        hablarMascota: "Talk to {nombre}", abrirMenuMini: "{nombre}: open the menu",
+        saludo: "Hi, I'm {nombre}!", saludoOtraVez: "Hi again!",
+        pistaTeclado: "Press <kbd>M</kbd> to go back to the menu", pistaTactil: "Tap me to open the menu",
+        frases: ["For the Emperor!", "My duty is to serve.", "Works on my machine.", "kubectl apply -f motivation.yaml",
+                 "Did you commit yet?", "Deploying to production… on a Friday.", "Containers ready, sir.",
+                 "No tests, no glory.", "All green.", "Don't touch my antenna!"], meses: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+      }
+    };
+    // Idioma: el que eligió antes, o ?lang=en en el enlace, o el del navegador
+    const IDIOMA = (() => {
+      const param = new URLSearchParams(location.search).get("lang");
+      if (param === "es" || param === "en") return param;
+      try { const g = localStorage.getItem("idioma"); if (g === "es" || g === "en") return g; } catch (e) {}
+      return /^es\b/i.test(navigator.language || "es") ? "es" : "en";
+    })();
+    const u = (k) => (UI[IDIOMA][k] ?? UI.es[k] ?? k);
+    const t = (v) => (v && typeof v === "object" && !Array.isArray(v)) ? (v[IDIOMA] ?? v.es ?? "") : (v ?? "");
+    document.documentElement.lang = IDIOMA;
+    document.title = u("titulo");
+    document.querySelector('meta[name="description"]').setAttribute("content", u("descripcion"));
+    document.querySelectorAll("[data-i18n]").forEach((el) => { el.innerHTML = u(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-ph]").forEach((el) => { el.placeholder = u(el.dataset.i18nPh); });
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", u(el.dataset.i18nAria)); });
+    document.querySelectorAll(".idioma").forEach((b) => {
+      b.querySelector(".idioma__codigo").textContent = IDIOMA === "es" ? "EN" : "ES";
+      b.setAttribute("aria-label", u("cambiarIdioma"));
+      b.lang = IDIOMA === "es" ? "en" : "es";
+      b.addEventListener("click", () => {
+        const nuevo = IDIOMA === "es" ? "en" : "es";
+        try {
+          localStorage.setItem("idioma", nuevo);
+          sessionStorage.setItem("saltarInicio", "si");                 // al recargar, no repetir la pantalla inicial
+          sessionStorage.setItem("scrollY", String(window.scrollY));
+          if (!$("menu").hidden) sessionStorage.setItem("reabrirMenu", "si");
+        } catch (e) {}
+        // Se quita la sección (#...) de la dirección: si no, el navegador solo salta a esa sección y no recarga
+        const url = new URL(location.href); url.searchParams.delete("lang"); url.hash = "";
+        location.replace(url.toString());
+      });
+    });
+
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const iconos = {
+      github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>',
+      linkedin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>'
+    };
+
+    /* ---------- Portada ---------- */
+    if (t(datos.estado)) $("estado").textContent = t(datos.estado); else $("estado").remove();
+    if (datos.foto) {
+      $("foto-img").src = datos.foto;
+      $("foto-img").alt = u("fotoDe").replace("{nombre}", datos.nombre.join(" "));
+      $("foto").hidden = false;
+      $("inicio").classList.add("portada--con-foto");
+    }
+    $("nombre").innerHTML = `<span>${esc(datos.nombre[0])}</span><span>${esc(datos.nombre[1])}</span>`;
+    $("bio").innerHTML = t(datos.bio);
+    let links = "";
+    if (datos.github) links += `<a class="boton" href="${esc(datos.github)}" target="_blank" rel="noopener">${iconos.github} GitHub</a>`;
+    if (datos.linkedin) links += `<a class="boton" href="${esc(datos.linkedin)}" target="_blank" rel="noopener">${iconos.linkedin} LinkedIn</a>`;
+    links += datos.cv
+      ? `<a class="boton boton--principal" href="${esc(datos.cv)}" target="_blank" rel="noopener">${u("descargarCV")}</a>`
+      : `<a class="boton boton--principal" href="#contacto">${u("contactar")}</a>`;
+    $("links").innerHTML = links;
+
+    /* ---------- Visor de proyectos ---------- */
+    const visor = $("visor"), lista = $("visor-lista"), panel = $("visor-panel");
+    const inclinaciones = [-7, -4, -8, -5, -6];
+    lista.innerHTML = datos.proyectos.map((p, i) => `
+      <button class="visor__tab" role="tab" id="tab-${i}" aria-controls="visor-panel" style="--rot:${inclinaciones[i % inclinaciones.length]}deg">
+        <span class="opcion__escala">
+          <span class="cursor" aria-hidden="true">
+            <span class="cursor__sombra"></span>
+            <span class="cursor__hoja"><span class="cursor__texto">${esc(p.titulo)}</span></span>
+          </span>
+          <span>${esc(p.titulo)}</span>
+        </span>
+      </button>`).join("");
+    const tabs = [...lista.querySelectorAll(".visor__tab")];
+    let proyectoActual = -1;
+
+    function mediaHTML(p) {
+      if (!p.media) return `<span class="visor__inicial" aria-hidden="true">${esc(p.titulo.charAt(0))}</span>`;
+      if (/\.(mp4|webm)$/i.test(p.media)) return `<video src="${esc(p.media)}" autoplay muted loop playsinline aria-label="Video de ${esc(p.titulo)}"></video>`;
+      return `<img src="${esc(p.media)}" alt="${esc(u("capturaDe").replace("{titulo}", p.titulo))}">`;
+    }
+    function mostrarProyecto(i, { enfocar = false, conSonido = true } = {}) {
+      const n = datos.proyectos.length;
+      i = (i + n) % n;
+      if (i === proyectoActual) return;
+      if (conSonido && proyectoActual !== -1) sonar("mover");
+      proyectoActual = i;
+      const p = datos.proyectos[i];
+      tabs.forEach((t, k) => {
+        const activa = k === i;
+        t.classList.toggle("activa", activa);
+        t.setAttribute("aria-selected", activa);
+        t.tabIndex = activa ? 0 : -1;
+      });
+      panel.setAttribute("aria-labelledby", `tab-${i}`);
+      const rolClase = /autor/i.test(t(p.rol)) || /author/i.test(t(p.rol)) ? "autor" : "colaborador";
+      panel.innerHTML = `
+        <div class="visor__media" id="visor-media">
+          ${mediaHTML(p)}
+          ${(p.galeria && p.galeria.length) ? `<button class="visor__pantalla" id="visor-pantalla">${u("verCapturas")} (${p.galeria.length}) <kbd>F</kbd></button>` : ""}
+        </div>
+        <div class="visor__info">
+          <p class="visor__meta">
+            <span class="visor__rol visor__rol--${rolClase}">${esc(t(p.rol))}</span>
+            <span>${esc(t(p.tipo))}</span>
+            <span>${esc(t(p.periodo))}</span>
+            <span class="visor__contador">${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</span>
+          </p>
+          <h3 class="visor__titulo">${esc(p.titulo)}</h3>
+          <p class="visor__desc">${esc(t(p.descripcion))}</p>
+          ${t(p.aporte) ? `<p class="visor__aporte"><strong>${u("miAporte")}</strong>${esc(t(p.aporte))}</p>` : ""}
+          <ul class="etiquetas">${p.tecnologias.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+          <div class="proyecto__links">
+            ${p.codigo ? `<a href="${esc(p.codigo)}" target="_blank" rel="noopener">${u("verCodigo")}</a>` : ""}
+            ${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">${esc(t(p.textoDemo) || u("verDemo"))}</a>` : ""}
+          </div>
+        </div>`;
+      const btn = $("visor-pantalla");
+      if (btn) btn.addEventListener("click", pantallaCompleta);
+      if (!sinMovimiento) {
+        panel.animate(
+          [{ clipPath: "polygon(0 0, 0 0, -12% 100%, -12% 100%)" }, { clipPath: "polygon(0 0, 112% 0, 100% 100%, -12% 100%)" }],
+          { duration: 340, easing: "cubic-bezier(.7,0,.2,1)" }
+        );
+        pop(tabs[i].querySelector(".opcion__escala"));
+      }
+      if (enfocar) tabs[i].focus({ preventScroll: true });
+    }
+    // Galería de capturas a resolución completa
+    const galeria = $("galeria");
+    let fotos = [], foto = 0, focoPrevio = null;
+    function pintarFoto() {
+      const f = fotos[foto];
+      $("galeria-img").src = f.src;
+      $("galeria-img").alt = t(f.texto);
+      $("galeria-texto").textContent = t(f.texto);
+      $("galeria-contador").textContent = `${foto + 1} / ${fotos.length}`;
+      const varias = fotos.length > 1;
+      $("galeria-ant").hidden = !varias; $("galeria-sig").hidden = !varias;
+    }
+    function moverFoto(paso) {
+      if (fotos.length < 2) return;
+      foto = (foto + paso + fotos.length) % fotos.length;
+      sonar("mover");
+      pintarFoto();
+    }
+    function pantallaCompleta() {
+      const p = datos.proyectos[proyectoActual];
+      fotos = (p.galeria && p.galeria.length) ? p.galeria : (p.media && !/\.(mp4|webm)$/i.test(p.media) ? [{ src: p.media, texto: p.titulo }] : []);
+      if (!fotos.length) return;
+      foto = 0;
+      focoPrevio = document.activeElement;
+      $("galeria-titulo").textContent = p.titulo;
+      pintarFoto();
+      galeria.hidden = false;
+      document.body.style.overflow = "hidden";
+      sonar("abrir");
+      if (galeria.requestFullscreen) galeria.requestFullscreen().catch(() => {});
+      $("galeria-cerrar").focus();
+    }
+    function cerrarGaleria() {
+      if (galeria.hidden) return;
+      galeria.hidden = true;
+      document.body.style.overflow = "";
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      if (focoPrevio) focoPrevio.focus({ preventScroll: true });
+    }
+    // Si el navegador sale de pantalla completa (por ejemplo con Esc), también se cierra la galería
+    document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) cerrarGaleria(); });
+    $("galeria-cerrar").addEventListener("click", cerrarGaleria);
+    $("galeria-ant").addEventListener("click", () => moverFoto(-1));
+    $("galeria-sig").addEventListener("click", () => moverFoto(1));
+    galeria.addEventListener("click", (e) => { if (e.target === galeria) cerrarGaleria(); });
+    document.addEventListener("keydown", (e) => {
+      if (galeria.hidden) return;
+      if (e.key === "Escape" || e.key === "f" || e.key === "F") { e.preventDefault(); cerrarGaleria(); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); moverFoto(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); moverFoto(-1); }
+      else if (e.key === "Tab") {
+        // mantener el foco dentro de la galería
+        const focos = [...galeria.querySelectorAll("button:not([hidden])")];
+        const i = focos.indexOf(document.activeElement);
+        e.preventDefault();
+        focos[(i + (e.shiftKey ? -1 : 1) + focos.length) % focos.length].focus();
+      }
+      e.stopImmediatePropagation();
+    }, true);
+    tabs.forEach((t, k) => t.addEventListener("click", () => mostrarProyecto(k, { enfocar: true })));
+
+    // ← → funcionan cuando el visor está en pantalla (y el menú está cerrado)
+    let visorVisible = false;
+    new IntersectionObserver(([e]) => { visorVisible = e.isIntersecting; }, { threshold: 0.4 }).observe(visor);
+    document.addEventListener("keydown", (e) => {
+      if (!$("menu").hidden || !visorVisible) return;
+      if (/INPUT|TEXTAREA/.test(document.activeElement.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+      const enLista = lista.contains(document.activeElement);
+      if (e.key === "ArrowRight" || (enLista && e.key === "ArrowDown")) { e.preventDefault(); mostrarProyecto(proyectoActual + 1, { enfocar: enLista }); }
+      else if (e.key === "ArrowLeft" || (enLista && e.key === "ArrowUp")) { e.preventDefault(); mostrarProyecto(proyectoActual - 1, { enfocar: enLista }); }
+      else if (e.key === "f" || e.key === "F") pantallaCompleta();
+    });
+
+    /* ---------- Línea de tiempo ---------- */
+    const meses = u("meses");
+    const formatoFecha = (f) => { if (!f) return ""; const [a, m] = f.split("-"); return `${meses[+m - 1]} ${a}`; };
+    let html = "", anioActual = "";
+    [...datos.aprendizaje].sort((a, b) => (b.fecha || "0").localeCompare(a.fecha || "0")).forEach((h) => {
+      const anio = h.fecha ? h.fecha.slice(0, 4) : u("otrosCursos");
+      if (anio !== anioActual) { html += `<li class="anio" data-anio="${anio}">${anio}</li>`; anioActual = anio; }
+      html += `<li class="hito" data-tipo="${h.tipo}" data-anio="${anio}">
+          <i class="marca marca--${h.tipo}" aria-hidden="true"></i>
+          <p class="hito__titulo">${esc(t(h.titulo))}<span class="sr-only">, ${u(h.tipo === "certificacion" ? "certificacion" : "curso").toLowerCase()}</span></p>
+          <p class="hito__origen">${esc(t(h.origen))}</p>
+          <span class="hito__fecha">${formatoFecha(h.fecha)}</span>
+          ${h.credencial ? `<a class="hito__credencial" href="${esc(h.credencial)}" target="_blank" rel="noopener">${u("verCredencial")}</a>` : ""}
+        </li>`;
+    });
+    $("linea-tiempo").innerHTML = html;
+    document.querySelectorAll("#aprendizaje .filtro").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const f = btn.dataset.filtro;
+        document.querySelectorAll("#aprendizaje .filtro").forEach((b) => b.setAttribute("aria-pressed", b === btn));
+        document.querySelectorAll(".hito").forEach((h) => { h.hidden = f !== "todo" && h.dataset.tipo !== f; });
+        document.querySelectorAll(".anio").forEach((a) => {
+          a.hidden = ![...document.querySelectorAll(`.hito[data-anio="${a.dataset.anio}"]`)].some((h) => !h.hidden);
+        });
+      });
+    });
+
+    /* ---------- Logros ---------- */
+    const nombresTipo = { insignia: u("tipo_insignia"), voluntariado: u("tipo_voluntariado"), actividad: u("tipo_actividad") };
+    const plural = { insignia: u("tipos_insignia"), voluntariado: u("tipos_voluntariado"), actividad: u("tipos_actividad") };
+    const tiposUsados = [...new Set(logros.map((l) => l.tipo))];
+    $("filtros-logros").innerHTML = `<button class="filtro" data-tipo="todo" aria-pressed="true">${u("todo")}</button>` +
+      tiposUsados.map((t) => `<button class="filtro" data-tipo="${t}" aria-pressed="false">${plural[t] || t}</button>`).join("");
+    const iniciales = (t) => t.replace(/[^\p{L}\p{N} ]/gu, "").split(" ").filter((w) => w && !/^(the|of|de|la|el|del|y|and)$/i.test(w)).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "★";
+    $("lista-logros").innerHTML = [...logros].sort((a, b) => (b.fecha || "0").localeCompare(a.fecha || "0")).map((l) => {
+      const sello = `<span class="logro__sello" aria-hidden="true">${esc(iniciales(l.emisor))}</span>`;
+      const img = l.imagen
+        ? `<img class="logro__imagen" src="${esc(l.imagen)}" alt="" loading="lazy" onerror="this.outerHTML='${sello.replace(/"/g, "&quot;")}'">`
+        : sello;
+      return `<li class="logro logro--${l.tipo}" data-tipo="${l.tipo}">
+          <a class="logro__enlace" href="${esc(l.enlace)}" target="_blank" rel="noopener">
+            ${img}
+            <span class="logro__tipo">${nombresTipo[l.tipo] || esc(l.tipo)}</span>
+            <h3 class="logro__titulo">${esc(t(l.titulo))}</h3>
+            <p class="logro__emisor">${esc(t(l.emisor))}</p>
+            ${t(l.descripcion) ? `<p class="logro__desc">${esc(t(l.descripcion))}</p>` : ""}
+            <span class="logro__pie"><span class="logro__verificar">${u("verificar")}</span><span class="logro__fecha">${l.fecha ? (l.fecha.length > 4 ? formatoFecha(l.fecha) : l.fecha) : ""}</span></span>
+          </a>
+        </li>`;
+    }).join("");
+    $("filtros-logros").querySelectorAll(".filtro").forEach((btn) => btn.addEventListener("click", () => {
+      $("filtros-logros").querySelectorAll(".filtro").forEach((b) => b.setAttribute("aria-pressed", b === btn));
+      document.querySelectorAll(".logro").forEach((li) => { li.hidden = btn.dataset.tipo !== "todo" && li.dataset.tipo !== btn.dataset.tipo; });
+    }));
+
+    /* ---------- Sonido ---------- */
+    const audios = {};
+    ["mover", "abrir", "cerrar", "ir"].forEach((k) => {
+      if (!sonidos[k]) return;
+      const a = new Audio(sonidos[k]);
+      a.preload = "auto";
+      a.volume = sonidos.volumen;
+      audios[k] = a;
+    });
+    const leer = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+    let sonidoActivo = leer("sonido") !== "no";          // efectos
+    let musicaActiva = leer("musica") !== "no";
+    const hayMusica = !!musica.src;
+
+    // Música en bucle, con entrada y salida suaves
+    const pista = hayMusica ? new Audio(musica.src) : null;
+    if (pista) { pista.loop = true; pista.preload = "auto"; pista.volume = 0; }
+    let rampa = null;
+    function fundir(hasta, ms, alTerminar) {
+      clearInterval(rampa);
+      const desde = pista.volume, pasos = Math.max(1, Math.round(ms / 40)); let i = 0;
+      rampa = setInterval(() => {
+        i++; pista.volume = Math.min(1, Math.max(0, desde + (hasta - desde) * (i / pasos)));
+        if (i >= pasos) { clearInterval(rampa); if (alTerminar) alTerminar(); }
+      }, 40);
+    }
+    function sonarMusica() {
+      if (!pista || !musicaActiva) return;
+      pista.play().then(() => fundir(musica.volumen, 1200)).catch(() => {});
+    }
+    function callarMusica() {
+      if (!pista || pista.paused) return;
+      fundir(0, 500, () => pista.pause());
+    }
+    // Pausar la música si la pestaña queda en segundo plano
+    document.addEventListener("visibilitychange", () => {
+      if (!pista) return;
+      if (document.hidden) pista.pause(); else if (musicaActiva && $("intro").hidden) sonarMusica();
+    });
+
+    function sonar(nombre) {
+      const a = audios[nombre];
+      if (!sonidoActivo || !a) return;
+      a.currentTime = 0;
+      a.play().catch(() => {});
+    }
+    const audioActivo = () => sonidoActivo || (hayMusica && musicaActiva);
+    function pintarSonido() {
+      const on = audioActivo();
+      document.querySelectorAll(".sonido").forEach((b) => {
+        b.setAttribute("aria-pressed", on);
+        b.setAttribute("aria-label", on ? u("silenciar") : u("activar"));
+      });
+    }
+    document.querySelectorAll(".sonido").forEach((b) => b.addEventListener("click", () => {
+      const encender = !audioActivo();
+      sonidoActivo = encender; musicaActiva = encender && hayMusica;
+      guardar("sonido", sonidoActivo ? "si" : "no"); guardar("musica", musicaActiva ? "si" : "no");
+      pintarSonido();
+      if (musicaActiva) sonarMusica(); else callarMusica();
+      sonar("mover");
+    }));
+    pintarSonido();
+
+    /* ---------- Escenario ---------- */
+    // SVG de la mascota (grande = la del menú, con aura y cubos; chica = la que espera en la página)
+    function svgMascota(grande, clase) {
+      // Cubos que orbitan (contenedores), dibujados en isométrico
+      const cubo = (c1, c2, c3) => `<g><path d="M0 -12 L11 -6 L0 0 L-11 -6Z" fill="${c1}"/><path d="M-11 -6 L0 0 L0 13 L-11 7Z" fill="${c2}"/><path d="M11 -6 L0 0 L0 13 L11 7Z" fill="${c3}"/></g>`;
+      const orbita = "M80 245 a120 38 0 1 0 240 0 a120 38 0 1 0 -240 0";
+      const cubos = [["#D6A84E", "#A9822F", "#C39338", "0s"], ["#B5121B", "#7A0A10", "#960E16", "-3s"], ["#EDE3D1", "#B9AE9C", "#D4C9B6", "-6s"]]
+        .map(([a, b, c, inicio]) => `<g>${cubo(a, b, c)}<animateMotion dur="9s" repeatCount="indefinite" begin="${inicio}" path="${orbita}"/></g>`).join("");
+      return `
+          <svg class="${clase}" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+            ${grande ? `<defs>
+              <radialGradient id="aura"><stop offset="0" stop-color="#E0202B" stop-opacity=".5"/><stop offset="1" stop-color="#E0202B" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle cx="200" cy="200" r="190" fill="url(#aura)"/>` : ""}
+            <ellipse class="masc-sombra" cx="200" cy="362" rx="72" ry="11" fill="#070304" opacity=".5"/>
+            ${grande ? `<g transform="rotate(-10 200 245)" opacity=".35"><path d="${orbita}" fill="none" stroke="#D6A84E" stroke-width="1.5" stroke-dasharray="4 8"/></g>` : ""}
+            <g class="masc-cuerpo">
+              <!-- capa -->
+              <path class="masc-capa" d="M148 186 Q200 170 252 186 L286 320 Q243 342 200 332 Q157 342 114 320 Z" fill="#8A0D14" stroke="#4A080C" stroke-width="3"/>
+              <!-- piernas -->
+              <rect x="168" y="292" width="26" height="40" rx="10" fill="#1D1012"/>
+              <rect x="206" y="292" width="26" height="40" rx="10" fill="#1D1012"/>
+              <path d="M166 326 h30 v6 a6 6 0 0 1 -6 6 h-18 a6 6 0 0 1 -6 -6Z M204 326 h30 v6 a6 6 0 0 1 -6 6 h-18 a6 6 0 0 1 -6 -6Z" fill="#D6A84E"/>
+              <!-- brazo izquierdo -->
+              <rect x="134" y="208" width="24" height="64" rx="12" fill="#EDE3D1" stroke="#B9AE9C" stroke-width="2" transform="rotate(12 146 212)"/>
+              <!-- torso -->
+              <path d="M158 198 Q200 186 242 198 L252 298 Q200 314 148 298 Z" fill="#EDE3D1" stroke="#B9AE9C" stroke-width="2"/>
+              <path d="M152 282 Q200 296 248 282 L250 296 Q200 310 150 296 Z" fill="#D6A84E"/>
+              <!-- pantalla del pecho con prompt de terminal -->
+              <rect x="176" y="222" width="48" height="34" rx="6" fill="#070304" stroke="#D6A84E" stroke-width="2"/>
+              <polyline points="185,231 193,239 185,247" fill="none" stroke="#D6A84E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect class="masc-cursor" x="198" y="244" width="15" height="4" rx="1" fill="#D6A84E"/>
+              <!-- brazo derecho (saluda) -->
+              <g class="masc-brazo-der">
+                <rect x="242" y="208" width="24" height="64" rx="12" fill="#EDE3D1" stroke="#B9AE9C" stroke-width="2" transform="rotate(-12 254 212)"/>
+              </g>
+              <!-- antena -->
+              <line x1="200" y1="84" x2="200" y2="60" stroke="#D6A84E" stroke-width="4" stroke-linecap="round"/>
+              <circle class="masc-antena-luz" cx="200" cy="55" r="9" fill="#FFD27A"/>
+              <circle cx="200" cy="55" r="5" fill="#FFF3D6"/>
+              <!-- capucha y cabeza -->
+              <path d="M136 150 Q136 82 200 80 Q264 82 264 150 Q264 196 200 200 Q136 196 136 150 Z" fill="#B5121B" stroke="#4A080C" stroke-width="3"/>
+              <path d="M136 120 L118 98 L146 108 Z M264 120 L282 98 L254 108 Z" fill="#D6A84E"/>
+              <circle cx="200" cy="152" r="44" fill="#EDE3D1"/>
+              <rect x="166" y="134" width="68" height="32" rx="16" fill="#070304"/>
+              <rect class="masc-ojo" x="181" y="141" width="11" height="18" rx="5.5" fill="#D6A84E"/>
+              <rect class="masc-ojo" x="208" y="141" width="11" height="18" rx="5.5" fill="#D6A84E"/>
+              <circle cx="172" cy="178" r="6" fill="#E7A9A1" opacity=".8"/>
+              <circle cx="228" cy="178" r="6" fill="#E7A9A1" opacity=".8"/>
+              <path d="M192 180 Q200 186 208 180" fill="none" stroke="#5B4A44" stroke-width="3" stroke-linecap="round"/>
+              <path d="M200 86 l6 10 -6 10 -6 -10z" fill="#D6A84E"/>
+            </g>
+            ${grande ? `<g transform="rotate(-10 200 245)">${cubos}</g>` : ""}
+          </svg>`;
+    }
+    function armarEscenario() {
+      const cont = $("escenario");
+      if (escena.tipo === "mascota") {
+        cont.innerHTML = `<div class="mascota-zona">
+            <button class="mascota-boton" id="mascota-boton" type="button" aria-label="${esc(u("hablarMascota").replace("{nombre}", nombreMascota))}">${svgMascota(true, "mascota")}</button>
+            <p class="globo globo--menu" id="globo-menu" role="status" hidden></p>
+          </div>`;
+        if (sinMovimiento) cont.querySelector("svg").pauseAnimations();
+      } else if (escena.tipo === "imagen" && escena.src) {
+        cont.innerHTML = `<div class="escenario__flotar"><img class="escenario__media" src="${esc(escena.src)}" alt=""></div>`;
+      } else if (escena.tipo === "video" && escena.src) {
+        cont.innerHTML = `<div class="escenario__flotar"><video class="escenario__media" src="${esc(escena.src)}" autoplay muted loop playsinline></video></div>`;
+      } else {
+        // Sello animado con tus iniciales
+        let marcas = "";
+        for (let i = 0; i < 36; i++) {
+          const largo = i % 3 === 0 ? 22 : 10;
+          marcas += `<line x1="200" y1="14" x2="200" y2="${14 + largo}" transform="rotate(${i * 10} 200 200)"/>`;
+        }
+        let rombos = "";
+        for (let i = 0; i < 8; i++) rombos += `<path d="M200 52 l7 12 -7 12 -7 -12z" transform="rotate(${i * 45} 200 200)"/>`;
+        cont.innerHTML = `
+          <svg class="emblema escenario__flotar" viewBox="0 0 400 400">
+            <defs>
+              <radialGradient id="brillo"><stop offset="0" stop-color="#E0202B" stop-opacity=".55"/><stop offset="1" stop-color="#E0202B" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle cx="200" cy="200" r="200" fill="url(#brillo)"/>
+            <g class="emblema__anillo emblema__anillo--lento" stroke="#D6A84E" stroke-width="3">${marcas}</g>
+            <circle cx="200" cy="200" r="148" fill="none" stroke="#D6A84E" stroke-width="2" opacity=".6"/>
+            <g class="emblema__anillo emblema__anillo--rapido" fill="#D6A84E">${rombos}</g>
+            <polygon points="200,92 293,146 293,254 200,308 107,254 107,146" fill="#070304" stroke="#D6A84E" stroke-width="4"/>
+            <text class="emblema__texto" x="200" y="252" text-anchor="middle" fill="#EDE3D1">${esc(escena.iniciales)}</text>
+          </svg>`;
+      }
+      // Brasas que suben
+      let brasas = "";
+      for (let i = 0; i < 18; i++) {
+        brasas += `<i style="left:${Math.random() * 100}%;--d:${5 + Math.random() * 6}s;--t:${-Math.random() * 10}s;--dx:${(Math.random() - 0.5) * 160}px;transform:scale(${0.5 + Math.random()})"></i>`;
+      }
+      $("brasas").innerHTML = brasas;
+    }
+    armarEscenario();
+
+    /* ---------- Mascota interactiva ---------- */
+    const esMascota = escena.tipo === "mascota";
+    const tactil = matchMedia("(hover: none)").matches;
+    let ordenFrases = [], temporizadorGlobo = null;
+    function siguienteFrase() {
+      if (!ordenFrases.length) ordenFrases = [...u("frases")].sort(() => Math.random() - 0.5);
+      return ordenFrases.pop();
+    }
+    function decir(globo, html, ms = 2600) {
+      clearTimeout(globo._t);
+      globo.hidden = true; void globo.offsetWidth;    // reinicia la animación
+      globo.innerHTML = html; globo.hidden = false;
+      if (ms) globo._t = setTimeout(() => { globo.hidden = true; }, ms);
+    }
+    function reaccionar(el) {
+      if (sinMovimiento || !el) return;
+      el.animate([
+        { transform: "translateY(0) rotate(0)" }, { transform: "translateY(-9%) rotate(-6deg) scale(1.04)" },
+        { transform: "translateY(0) rotate(4deg) scale(0.98)" }, { transform: "translateY(-3%) rotate(-2deg)" },
+        { transform: "translateY(0) rotate(0)" }
+      ], { duration: 520, easing: "cubic-bezier(.2,.8,.2,1)" });
+    }
+    if (esMascota) {
+      $("mascota-boton").addEventListener("click", () => {
+        sonar("mover");
+        reaccionar($("mascota-boton").querySelector("svg"));
+        decir($("globo-menu"), esc(siguienteFrase()));
+      });
+      $("mini-boton").innerHTML = svgMascota(false, "mini__svg");
+      $("mini-boton").setAttribute("aria-label", u("abrirMenuMini").replace("{nombre}", nombreMascota));
+      $("mini-boton").addEventListener("click", () => { $("globo-mini").hidden = true; abrirMenu(); });
+    }
+    // La mascota baja a la página y avisa cómo volver al menú
+    function mostrarMini(conPista = true) {
+      if (!esMascota) return;
+      const mini = $("mini");
+      mini.hidden = false;
+      mini.classList.remove("llegando"); void mini.offsetWidth; mini.classList.add("llegando");
+      if (conPista) setTimeout(() => decir($("globo-mini"), tactil ? esc(u("pistaTactil")) : u("pistaTeclado"), 4500), sinMovimiento ? 0 : 650);
+    }
+    // Saludo al abrir el menú: se presenta la primera vez y luego saluda de nuevo
+    let saludos = 0;
+    function saludar() {
+      if (!esMascota) return;
+      const texto = saludos++ === 0 ? u("saludo").replace("{nombre}", nombreMascota) : u("saludoOtraVez");
+      clearTimeout(saludar._t);
+      saludar._t = setTimeout(() => { if (!menu.hidden && !menu.classList.contains("cerrando")) decir($("globo-menu"), esc(texto), 3200); }, sinMovimiento ? 0 : 650);
+    }
+    function ocultarMini() {
+      if (!esMascota) return;
+      $("mini").hidden = true; $("globo-mini").hidden = true;
+    }
+
+    /* ---------- Menú ---------- */
+    const menu = $("menu"), botonMenu = $("abrir-menu"), cortina = $("cortina");
+    if (!mostrarPresentaciones) {
+      $("presentaciones").remove();
+      const k = opcionesMenu.findIndex((o) => o.destino === "/slides/");
+      if (k >= 0) opcionesMenu.splice(k, 1);
+    }
+    $("menu-opciones").innerHTML = opcionesMenu.map((o, i) => `
+      <li class="opcion" style="--i:${i};--rot:${o.rot}deg;--x:${o.x}">
+        <a href="${esc(o.destino)}">
+          <span class="opcion__escala">
+            <span class="cursor" aria-hidden="true">
+              <span class="cursor__sombra"></span>
+              <span class="cursor__hoja"><span class="cursor__texto">${esc(t(o.texto))}</span></span>
+            </span>
+            <span class="opcion__texto">${esc(t(o.texto))}</span>
+          </span>
+        </a>
+      </li>`).join("");
+    const items = [...menu.querySelectorAll(".opcion")];
+    const enlaces = items.map((li) => li.querySelector("a"));
+    let elegida = 0;
+
+    // "Pop" con resorte (misma idea que spring() de anime.js, con la Web Animations API)
+    function pop(el) {
+      if (sinMovimiento) return;
+      // Igual que en el repo: la palabra crece con un resorte y SE QUEDA grande
+      // mientras está elegida (el tamaño final lo pone el CSS con --zoom).
+      const z = parseFloat(getComputedStyle(el).getPropertyValue("--zoom")) || 1.3;
+      el.animate(
+        [{ transform: "scale(1)" }, { transform: `scale(${z + 0.16})` }, { transform: `scale(${z - 0.05})` }, { transform: `scale(${z + 0.03})` }, { transform: `scale(${z})` }],
+        { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" }
+      );
+    }
+    function elegir(i, { enfocar = true, conSonido = true } = {}) {
+      const nueva = (i + items.length) % items.length;
+      const cambio = nueva !== elegida;
+      if (conSonido && cambio) sonar("mover");
+      elegida = nueva;
+      items.forEach((li, k) => li.classList.toggle("activa", k === elegida));
+      enlaces.forEach((a, k) => a.setAttribute("aria-current", k === elegida));
+      $("menu-desc").textContent = t(opcionesMenu[elegida].desc);
+      const num = $("menu-numero");
+      num.textContent = String(elegida + 1).padStart(2, "0");
+      if (cambio || !conSonido) {
+        pop(items[elegida].querySelector(".opcion__escala"));
+        if (!sinMovimiento) num.animate([{ opacity: 0, translate: "0 6%" }, { opacity: 1, translate: "0 0" }], { duration: 260, easing: "ease-out" });
+      }
+      if (enfocar) enlaces[elegida].focus({ preventScroll: true });
+    }
+    let temporizadorCierre = null;
+    function abrirMenu(inicial = false) {
+      clearTimeout(temporizadorCierre);
+      menu.classList.remove("cerrando");
+      ocultarMini();
+      if (typeof saludar === "function") saludar();
+      menu.classList.toggle("menu--inicial", inicial);
+      menu.hidden = false;
+      menu.classList.remove("abriendo");
+      void menu.offsetWidth;
+      menu.classList.add("abriendo");
+      document.body.style.overflow = "hidden";
+      botonMenu.setAttribute("aria-expanded", "true");
+      sonar("abrir");
+      elegir(elegida, { conSonido: false });
+    }
+    // animado = false se usa al ir a una sección (la cortina ya tapa la pantalla)
+    function cerrarMenu(devolverFoco = true, animado = devolverFoco) {
+      if (menu.hidden || menu.classList.contains("cerrando")) return;
+      menu.classList.remove("menu--inicial", "abriendo");
+      document.body.style.overflow = "";
+      botonMenu.setAttribute("aria-expanded", "false");
+      const ocultar = () => {
+        clearTimeout(temporizadorCierre);
+        menu.classList.remove("cerrando");
+        menu.hidden = true;
+        mostrarMini();
+        if (devolverFoco) botonMenu.focus({ preventScroll: true });
+      };
+      if (!animado || sinMovimiento) return ocultar();
+      sonar("cerrar");
+      menu.classList.add("cerrando");
+      temporizadorCierre = setTimeout(ocultar, 560);
+    }
+    function irA(destino) {
+      const saltar = () => {
+        cerrarMenu(false);
+        if (destino.startsWith("#")) {
+          document.querySelector(destino).scrollIntoView({ behavior: "instant" });
+          history.replaceState(null, "", destino);
+        } else {
+          location.href = destino;
+        }
+      };
+      sonar("ir");
+      if (sinMovimiento) return saltar();
+      cortina.classList.remove("pasa");
+      void cortina.offsetWidth;
+      cortina.classList.add("pasa");
+      setTimeout(saltar, 330);
+    }
+
+    botonMenu.addEventListener("click", () => abrirMenu());
+    $("cerrar-menu").addEventListener("click", () => cerrarMenu());
+    enlaces.forEach((a, k) => {
+      a.addEventListener("mouseenter", () => elegir(k));
+      a.addEventListener("click", (e) => { e.preventDefault(); irA(opcionesMenu[k].destino); });
+    });
+    document.addEventListener("keydown", (e) => {
+      if (menu.hidden) {
+        const escribiendo = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+        if ((e.key === "m" || e.key === "M") && !escribiendo && !e.ctrlKey && !e.metaKey) abrirMenu();
+        return;
+      }
+      if (menu.classList.contains("cerrando")) {
+        if (e.key === "m" || e.key === "M") abrirMenu();   // reabrir mientras se cierra
+        return;
+      }
+      if (e.key === "Escape") cerrarMenu();
+      else if (e.key === "ArrowDown" || e.key === "s") { e.preventDefault(); elegir(elegida + 1); }
+      else if (e.key === "ArrowUp" || e.key === "w") { e.preventDefault(); elegir(elegida - 1); }
+      else if (e.key === "Tab") { e.preventDefault(); elegir(elegida + (e.shiftKey ? -1 : 1)); }
+    });
+
+    mostrarProyecto(0, { conSonido: false });
+
+    // 🏠 Pantalla inicial y menú.
+    // Si alguien entra con un enlace directo a una sección (ej. franciscorequena.dev/#proyectos),
+    // va directo a esa sección, sin pantalla inicial ni menú.
+    const menuComoInicio = true;
+    const intro = $("intro");
+    const opcionesIntro = [
+      hayMusica && { clave: "musica", texto: u("musica") },
+      { clave: "efectos", texto: u("efectos") }
+    ].filter(Boolean);
+    $("intro-texto").textContent = hayMusica ? u("introTextoMusica") : u("introTextoEfectos");
+    $("intro-opciones").innerHTML = opcionesIntro.map((o) => `
+      <div class="intro__opcion">
+        <span id="lbl-${o.clave}">${o.texto}</span>
+        <button class="interruptor" role="switch" data-clave="${o.clave}" aria-labelledby="lbl-${o.clave}">
+          <span class="interruptor__si">${u("si")}</span><span class="interruptor__no">${u("no")}</span>
+        </button>
+      </div>`).join("");
+    const interruptores = [...intro.querySelectorAll(".interruptor")];
+    const valorIntro = { musica: musicaActiva, efectos: sonidoActivo };
+    const pintarIntro = () => interruptores.forEach((b) => b.setAttribute("aria-checked", valorIntro[b.dataset.clave]));
+    function alternar(b) { valorIntro[b.dataset.clave] = !valorIntro[b.dataset.clave]; pintarIntro(); }
+    interruptores.forEach((b) => b.addEventListener("click", () => alternar(b)));
+    pintarIntro();
+
+    function abrirIntro() {
+      intro.hidden = false;
+      document.body.style.overflow = "hidden";
+      $("intro-entrar").focus();
+    }
+    function entrar() {
+      sonidoActivo = valorIntro.efectos; musicaActiva = hayMusica && valorIntro.musica;
+      guardar("sonido", sonidoActivo ? "si" : "no"); guardar("musica", musicaActiva ? "si" : "no");
+      guardar("introVista", "si");
+      try { sessionStorage.setItem("introVista", "si"); } catch (e) {}
+      pintarSonido();
+      sonarMusica();                                   // este clic habilita el audio en el navegador
+      // El menú se abre DEBAJO de la pantalla inicial: al salir, la pantalla inicial deja ver el menú
+      if (menuComoInicio) abrirMenu(true);
+      const terminar = () => {
+        intro.hidden = true; intro.classList.remove("saliendo");
+        if (!menuComoInicio) document.body.style.overflow = "";
+      };
+      if (sinMovimiento) return terminar();
+      intro.classList.add("saliendo");
+      setTimeout(terminar, 420);
+    }
+    $("intro-entrar").addEventListener("click", entrar);
+    // Teclado: Enter entra, ↑ ↓ cambian de opción, ← → o Espacio cambian Sí / No
+    document.addEventListener("keydown", (e) => {
+      if (intro.hidden) return;
+      const focos = [...interruptores, $("intro-entrar")];
+      const i = focos.indexOf(document.activeElement);
+      if (e.key === "Enter") { e.preventDefault(); entrar(); }
+      else if (e.key === "ArrowDown" || (e.key === "Tab" && !e.shiftKey)) { e.preventDefault(); focos[(i + 1) % focos.length].focus(); }
+      else if (e.key === "ArrowUp" || (e.key === "Tab" && e.shiftKey)) { e.preventDefault(); focos[(i - 1 + focos.length) % focos.length].focus(); }
+      else if ((e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === " ") && interruptores.includes(document.activeElement)) { e.preventDefault(); alternar(document.activeElement); }
+      e.stopImmediatePropagation();
+    }, true);
+
+    let saltarInicio = false, reabrir = false, scrollPrevio = 0;
+    try {
+      saltarInicio = sessionStorage.getItem("saltarInicio") === "si";
+      reabrir = sessionStorage.getItem("reabrirMenu") === "si";
+      scrollPrevio = +sessionStorage.getItem("scrollY") || 0;
+      ["saltarInicio", "reabrirMenu", "scrollY"].forEach((k) => sessionStorage.removeItem(k));
+    } catch (e) {}
+    if (saltarInicio) {
+      // Venimos de cambiar el idioma: volver al mismo punto
+      if (reabrir) abrirMenu(true);
+      else {
+        const volver = () => window.scrollTo({ top: scrollPrevio, behavior: "instant" });
+        volver(); addEventListener("load", volver, { once: true });
+      }
+    } else if (!location.hash) {
+      let introVistaSesion = false;
+      try { introVistaSesion = sessionStorage.getItem("introVista") === "si"; } catch (e) {}
+      const tocaIntro = mostrarIntro === "siempre" || (mostrarIntro === "sesion" ? !introVistaSesion : leer("introVista") !== "si");
+      if (tocaIntro) abrirIntro();
+      else if (menuComoInicio) abrirMenu(true);
+    }
+    document.documentElement.classList.remove("arranque");
+    if (menu.hidden && intro.hidden) setTimeout(() => mostrarMini(), 900);
+    // Si ya eligió antes, la música arranca con su primer clic o tecla
+    const arrancarMusica = () => { if (intro.hidden) sonarMusica(); };
+    document.addEventListener("pointerdown", arrancarMusica, { once: true });
+    document.addEventListener("keydown", arrancarMusica, { once: true });
+
+    /* ---------- Contacto ---------- */
+    if (t(datos.estado)) $("contacto-estado").textContent = t(datos.estado); else $("contacto-estado").remove();
+    const canales = [
+      { etiqueta: u("canalCorreo"), valor: datos.correo, href: `mailto:${datos.correo}`, copiar: datos.correo },
+      datos.linkedin && { etiqueta: "LinkedIn", valor: datos.linkedin.replace(/^https?:\/\/(www\.)?/, ""), href: datos.linkedin, copiar: datos.linkedin },
+      datos.github && { etiqueta: "GitHub", valor: datos.github.replace(/^https?:\/\/(www\.)?/, ""), href: datos.github, copiar: datos.github }
+    ].filter(Boolean);
+    $("canales").innerHTML = canales.map((c, i) => `
+      <li class="canal">
+        <span class="canal__etiqueta">${esc(c.etiqueta)}</span>
+        <a class="canal__valor" href="${esc(c.href)}" ${c.href.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${esc(c.valor)}</a>
+        <button class="copiar" type="button" data-i="${i}" aria-label="${u("copiar")} ${esc(c.etiqueta)}">${u("copiar")}</button>
+      </li>`).join("");
+    document.querySelectorAll(".copiar").forEach((btn) => btn.addEventListener("click", async () => {
+      const texto = canales[+btn.dataset.i].copiar;
+      try { await navigator.clipboard.writeText(texto); }
+      catch (e) {
+        const t = document.createElement("textarea"); t.value = texto; document.body.appendChild(t); t.select();
+        try { document.execCommand("copy"); } catch (e2) {} t.remove();
+      }
+      btn.textContent = u("copiado"); btn.classList.add("copiado");
+      setTimeout(() => { btn.textContent = u("copiar"); btn.classList.remove("copiado"); }, 1600);
+    }));
+
+    // Hora de Lima en vivo
+    const formatoHora = new Intl.DateTimeFormat("es-PE", { timeZone: "America/Lima", hour: "2-digit", minute: "2-digit", hour12: false });
+    $("contacto-hora").innerHTML = u("hora").replace("{hora}", '<strong id="hora-lima">--:--</strong>');
+    const pintarHora = () => { $("hora-lima").textContent = formatoHora.format(new Date()); };
+    pintarHora(); setInterval(pintarHora, 15000);
+
+    // Formulario
+    const form = $("formulario"), campoMensaje = $("f-mensaje"), estadoForm = $("f-estado");
+    campoMensaje.addEventListener("input", () => { $("f-contador").textContent = `${campoMensaje.value.length} / 5000`; });
+    form.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); form.requestSubmit(); }
+    });
+    function validar() {
+      const reglas = [
+        ["nombre", (v) => v.trim() ? "" : u("errNombre")],
+        ["email", (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? "" : u("errCorreo")],
+        ["mensaje", (v) => v.trim().length >= 10 ? "" : u("errMensaje")]
+      ];
+      let primero = null;
+      reglas.forEach(([nombre, regla]) => {
+        const campo = $("f-" + nombre), error = regla(campo.value);
+        $("e-" + nombre).textContent = error;
+        campo.setAttribute("aria-invalid", error ? "true" : "false");
+        if (error) campo.setAttribute("aria-describedby", "e-" + nombre); else campo.removeAttribute("aria-describedby");
+        if (error && !primero) primero = campo;
+      });
+      if (primero) primero.focus();
+      return !primero;
+    }
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      estadoForm.textContent = ""; estadoForm.className = "formulario__estado";
+      if (!validar()) return;
+      const valores = Object.fromEntries(new FormData(form));
+      if (valores._gotcha) { form.reset(); estadoForm.textContent = u("okEnviado"); estadoForm.classList.add("ok"); return; }   // bot
+      const asunto = valores.asunto.trim() || u("asuntoPorDefecto").replace("{nombre}", valores.nombre.trim());
+
+      if (!datos.formulario.endpoint) {
+        const cuerpo = `${valores.mensaje.trim()}\n\n${valores.nombre.trim()}\n${valores.email.trim()}`;
+        location.href = `mailto:${datos.correo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+        estadoForm.textContent = u("okMailto");
+        estadoForm.classList.add("ok");
+        return;
+      }
+      const boton = $("f-enviar");
+      boton.disabled = true; boton.textContent = u("enviando");
+      try {
+        const r = await fetch(datos.formulario.endpoint, {
+          method: "POST", headers: { Accept: "application/json" },
+          body: new URLSearchParams({ ...valores, _subject: asunto, _replyto: valores.email })
+        });
+        if (!r.ok) throw new Error(r.status);
+        form.reset(); $("f-contador").textContent = "0 / 5000";
+        estadoForm.textContent = u("okEnviado");
+        estadoForm.classList.add("ok");
+      } catch (err) {
+        estadoForm.textContent = u("errEnvio").replace("{correo}", datos.correo);
+        estadoForm.classList.add("error");
+      } finally {
+        boton.disabled = false; boton.textContent = u("enviar");
+      }
+    });
+
+    /* ---------- Pie ---------- */
+    $("copy").textContent = `© ${new Date().getFullYear()} ${datos.nombre.join(" ")}`;
+    $("pie-links").innerHTML = [
+      datos.github && `<li><a href="${esc(datos.github)}" target="_blank" rel="noopener">GitHub</a></li>`,
+      datos.linkedin && `<li><a href="${esc(datos.linkedin)}" target="_blank" rel="noopener">LinkedIn</a></li>`,
+      mostrarPresentaciones && `<li><a href="/slides/">${u("presentaciones")}</a></li>`
+    ].filter(Boolean).join("");
+  </script>
+</body>
+</html>
